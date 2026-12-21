@@ -28,9 +28,7 @@ $nomeArquivo = '';
 $extensao = '';
 
 if (!empty($arquivosEncontrados)) {
-    // Pega o nome do arquivo encontrado
     $nomeArquivo = basename($arquivosEncontrados[0]);
-    // Define o caminho web para o navegador conseguir abrir
     $caminhoArquivo = $diretorioWeb . $nomeArquivo;
     $extensao = strtolower(pathinfo($nomeArquivo, PATHINFO_EXTENSION));
 } else {
@@ -45,7 +43,7 @@ $ehImagem = in_array($extensao, ['jpg', 'jpeg', 'png', 'webp']);
 <!-- POP-UP / MODAL DO CARDÁPIO                   -->
 <!-- ============================================ -->
 <div class="modal-overlay" id="cardapioModal">
-  <div class="modal-cardapio" id="modalCardapioBox">
+  <div class="modal-cardapio" id="modalCardapioBox" style="width: 92vw; max-width: 1250px; height: 90vh;">
     
     <!-- Cabeçalho -->
     <div class="modal-header">
@@ -58,14 +56,14 @@ $ehImagem = in_array($extensao, ['jpg', 'jpeg', 'png', 'webp']);
     </div>
 
     <!-- Conteúdo do Cardápio -->
-    <div class="modal-body">
-      <div class="pdf-container" style="display: flex; justify-content: center; align-items: center; overflow: auto; height: 100%;">
+    <div class="modal-body" style="flex: 1; display: flex; flex-direction: column; min-height: 0;">
+      <div class="pdf-container" style="display: flex; justify-content: center; align-items: flex-start; overflow: auto; flex: 1; height: 100%;">
         <?php if ($ehImagem): ?>
-            <!-- Caso seja uma Imagem enviada no Admin -->
-            <img id="cardapioImage" src="<?php echo $caminhoArquivo . '?v=' . time(); ?>" alt="Cardápio do Mês" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px;">
+            <!-- Imagem ocupando 100% da largura com rolagem vertical para leitura fácil -->
+            <img id="cardapioImage" src="<?php echo $caminhoArquivo . '?v=' . time(); ?>" alt="Cardápio do Mês" style="width: 100%; height: auto; border-radius: 6px;">
         <?php else: ?>
-            <!-- Caso seja um PDF enviado no Admin -->
-            <iframe id="pdfViewer" src="<?php echo $caminhoArquivo; ?>#toolbar=0&navpanes=0&scrollbar=1" type="application/pdf" style="width: 100%; height: 100%; border: none;"></iframe>
+            <!-- PDF com view=FitH para preencher toda a largura (ou troque FitH por zoom=130 se quiser ainda maior) -->
+            <iframe id="pdfViewer" src="<?php echo $caminhoArquivo . '?v=' . time(); ?>#toolbar=0&navpanes=0&scrollbar=1&view=FitH" type="application/pdf" style="width: 100%; height: 100%; border: none;"></iframe>
         <?php endif; ?>
       </div>
 
@@ -86,7 +84,7 @@ $ehImagem = in_array($extensao, ['jpg', 'jpeg', 'png', 'webp']);
     <div class="modal-footer">
       <button type="button" class="btn-action btn-zoom" id="btnToggleZoom" onclick="toggleZoomModal()">
         <i class="fa-solid fa-magnifying-glass-plus" id="zoomIcon"></i> 
-        <span id="zoomText">Ampliar Visualização</span>
+        <span id="zoomText">Tela Cheia</span>
       </button>
 
       <a id="downloadPdfLink" href="<?php echo $caminhoArquivo; ?>" download="<?php echo $nomeArquivo; ?>" class="btn-action btn-download">

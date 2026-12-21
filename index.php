@@ -1,21 +1,8 @@
 <?php
+
+session_start();
 // 1. Conexão com o banco de dados
 include('db/conexao.php');
-
-// 2.  Busca o comunicado ativo no banco de dados
-$comunicadoAtivo = null;
-if (isset($pdo)) {
-    $stmtAviso = $pdo->query("SELECT * FROM db_comunicados WHERE ativo = 1 ORDER BY id DESC LIMIT 1");
-    if ($stmtAviso) {
-        $comunicadoAtivo = $stmtAviso->fetch();
-    }
-}
-
-// 3. Verifica se o aviso já foi fechado nesta sessão
-$avisoLido = false;
-if ($comunicadoAtivo && isset($_SESSION['comunicado_lido_' . $comunicadoAtivo['id']])) {
-    $avisoLido = true;
-}
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -32,48 +19,16 @@ if ($comunicadoAtivo && isset($_SESSION['comunicado_lido_' . $comunicadoAtivo['i
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-
-    
-    <!-- MODAL POP-UP DE COMUNICADO ATIVO -->
-        
-        <?php if ($comunicadoAtivo && !$avisoLido): ?>
-            <div class="popup-overlay" id="popupNotificacao">
-                <div class="popup-wrapper">
-                    <div class="popup-mascote">
-                        <img src="img/doutor-cerebro.png" alt="Doutor Cérebro">
-                    </div>
-
-                    <div class="popup-card balao-dialogo">
-                        <div class="balao-seta"></div>
-                        
-                        <div class="popup-conteudo">
-                            <div class="popup-icone">
-                                <i class="fa-solid fa-circle-exclamation"></i>
-                            </div>
-                
-                            <h2 class="popup-titulo">
-                                <?php echo htmlspecialchars($comunicadoAtivo['titulo']); ?>
-                            </h2>
-                
-                            <p class="popup-mensagem">
-                                <?php echo nl2br(htmlspecialchars($comunicadoAtivo['mensagem'])); ?>
-                            </p>
-                            
-                            <button type="button" class="btn-ciente" onclick="fecharEGravarCookie(<?php echo $comunicadoAtivo['id']; ?>)">
-                                Entendi
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        <?php endif; ?>
+    <?php include('links/notificacoes.php'); ?>
 
     <div class="container-principal">
         <div class="coluna-fixa">
             <header>
                 <div class="logo-area">
+    
                   <a href="index.php"><img src="img/logo-iec.png" alt="Logo IECérebro" class="logo"/></a>
                   <div>
+                    <?php exibirBotaoNotificacoes($listaComunicados); ?>
                     <a href=""><button class="dev-button">RH</button></a>
                     <a href="db/login.php"><button class="dev-button">Área de DEV</button></a>
                   </div>
@@ -115,7 +70,7 @@ if ($comunicadoAtivo && isset($_SESSION['comunicado_lido_' . $comunicadoAtivo['i
                           </div>
                       </a>
                         
-                      <a href="http://10.42.112.2/glpi/front/central.php" target="_blank" rel="noopener noreferrer">
+                      <a href="https://glpi.fcpn.med.br/index.php?noAUTO=1" target="_blank" rel="noopener noreferrer">
                           <div class="card">
                             <div class="icon"><img src="img/central-de-atendimento.png" alt="central" class="img-telefone"></div>
                             <span>Chamados</span>
@@ -200,7 +155,7 @@ if ($comunicadoAtivo && isset($_SESSION['comunicado_lido_' . $comunicadoAtivo['i
                         <a href="http://ieccloudprd.covek.com.br/mvautenticador-cas/login?service=http%3A%2F%2Fideascloudprd.covek.com.br%3A80%2Fmvpep%2Findex_appletless.html%3Ft%3D1761513781218"><img class="logos-cerebro" src="img/logo-mvpep.png" alt="" height="150px" width="150px"></a>
                     </div>
                     <div class="logos-cerebro-bg">
-                        <a href="http://10.42.112.2/glpi/front/central.php"><img class="logos-cerebro" src="img/logo-glpi.png" alt="" height="150px" width="150px"></a>
+                        <a href="https://glpi.fcpn.med.br/index.php?noAUTO=1"><img class="logos-cerebro" src="img/logo-glpi.png" alt="" height="150px" width="150px"></a>
                     </div>
                     <div class="logos-cerebro-bg">
                         <a href="links/arya.php"><img class="logo-pixeon" src="img/Logo-Pixeon.png"></a>
@@ -235,7 +190,7 @@ if ($comunicadoAtivo && isset($_SESSION['comunicado_lido_' . $comunicadoAtivo['i
                         <h3>EMAIL</h3>
                     </div>
                     <div class="logos-ramal-email-bg">
-                        <a href="links/ramal.html"><img src="img/icone-ramal.png" alt="" height="80px" width="90px"></a>
+                        <a href="links/ramal.php"><img src="img/icone-ramal.png" alt="" height="80px" width="90px"></a>
                         <h3>RAMAL</h3>
                     </div>
                     <div class="logos-ramal-email-bg">
@@ -258,18 +213,6 @@ if ($comunicadoAtivo && isset($_SESSION['comunicado_lido_' . $comunicadoAtivo['i
     <script src="js/carrosel.js"></script>
     <script src="js/scrollsuave.js"></script>
     <script src="js/cardapio.js"></script>
-    <script>
-        function fecharEGravarCookie(comunicadoId) {
-            // Registra na sessão via requisição rápida
-            fetch('fechar_aviso.php?id=' + comunicadoId);
-
-            // Esconde o modal
-            const popup = document.getElementById("popupNotificacao");
-            if (popup) {
-                popup.style.display = "none";
-            }
-        }
-    </script>
     </script>
 </body>
 </html>

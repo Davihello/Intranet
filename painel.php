@@ -32,9 +32,9 @@ if (!isset($_SESSION['usuario'])) {
             </div>
 
             <!-- Botão Retornar à Intranet transferido para o cabeçalho -->
-            <a href="index.php" class="btn-header bg-red">
-                <i class="fa-solid fa-house"></i>
-                <span>Retornar Intranet</span>
+            <a href="db/logout.php" class="btn-header bg-red">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Sair e Retornar à Intranet</span>
             </a>
         </div>
     </header>
@@ -81,9 +81,9 @@ if (!isset($_SESSION['usuario'])) {
             <span>Estoque</span>
         </a>
 
-        <a href="#" class="tile bg-black">
-            <i class="fa-regular fa-clock"></i>
-            <span>Em Breve</span>
+        <a href="db/gerenciar_ramais.php" class="tile bg-black">
+           <i class="fa-solid fa-phone-volume"></i>
+            <span>Gerenciador de Ramais</span>
         </a>
 
         <a href="logs.php" class="tile bg-orange">

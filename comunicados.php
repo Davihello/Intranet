@@ -12,23 +12,20 @@ if (!isset($_SESSION['usuario']) || $_SESSION['perfil'] !== 'admin') {
 
 require_once 'db/conexao.php';
 
-// Salvar Novo Comunicado
+// Salvar Novo Comunicado (mantendo os anteriores ativos!)
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['cadastrar_aviso'])) {
     $titulo   = trim($_POST['titulo']);
     $mensagem = trim($_POST['mensagem']);
 
-    // Desativa comunicados antigos se desejar exibir apenas 1 ativo por vez
-    $pdo->query("UPDATE db_comunicados SET ativo = 0");
-
-    // Insere o novo comunicado
-    $stmt = $pdo->prepare("INSERT INTO db_comunicados (titulo, mensagem, ativo) VALUES (:titulo, :mensagem, 1)");
+    // Insere o novo comunicado com a data/hora atual do servidor MySQL (NOW())
+    $stmt = $pdo->prepare("INSERT INTO db_comunicados (titulo, mensagem, ativo, data_criacao) VALUES (:titulo, :mensagem, 1, NOW())");
     $stmt->execute([':titulo' => $titulo, ':mensagem' => $mensagem]);
 
     header("Location: comunicados.php?status=sucesso");
     exit();
 }
 
-// Desativar Aviso
+// Desativar um Aviso manualmente antes das 48h (se o admin quiser)
 if (isset($_GET['desativar'])) {
     $id = (int)$_GET['desativar'];
     $stmt = $pdo->prepare("UPDATE db_comunicados SET ativo = 0 WHERE id = :id");
@@ -37,9 +34,14 @@ if (isset($_GET['desativar'])) {
     exit();
 }
 
-// Buscar o comunicado ativo atual
-$stmt = $pdo->query("SELECT * FROM db_comunicados WHERE ativo = 1 ORDER BY id DESC LIMIT 1");
-$avisoAtivo = $stmt->fetch();
+// Buscar todos os comunicados ativos das últimas 48 horas
+$stmt = $pdo->query("
+    SELECT * FROM db_comunicados 
+    WHERE ativo = 1 
+      AND data_criacao >= NOW() - INTERVAL 48 HOUR 
+    ORDER BY id DESC
+");
+$avisosAtivos = $stmt->fetchAll();
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -49,7 +51,6 @@ $avisoAtivo = $stmt->fetch();
     <title>Gerenciar Informações e Avisos - IECPN</title>
     <link rel="stylesheet" href="css/cadastro.css">
     <link rel="stylesheet" href="css/gerenciar_usuarios.css">
-    
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -61,13 +62,13 @@ $avisoAtivo = $stmt->fetch();
     </header>
 
     <main class="container-editar">
-        <div class="btn-voltar-wrapper" style="max-width: 600px;">
+        <div class="btn-voltar-wrapper" style="max-width: 650px;">
             <a href="painel.php" class="btn-voltar">
                 <i class="fa-solid fa-arrow-left"></i> Voltar ao Painel
             </a>
         </div>
 
-        <div class="card-secao" style="max-width: 600px;">
+        <div class="card-secao" style="max-width: 650px;">
             <div class="logo-container">
                 <img src="img/bg-cerebro.png" alt="Logo IECPN">
             </div>
@@ -78,7 +79,7 @@ $avisoAtivo = $stmt->fetch();
 
             <?php if (isset($_GET['status']) && $_GET['status'] == 'sucesso'): ?>
                 <div class="alerta alerta-sucesso">
-                    <i class="fa-solid fa-circle-check"></i> Comunicado publicado! Ele será exibido para todos na página inicial.
+                    <i class="fa-solid fa-circle-check"></i> Comunicado publicado! Ele ficará visível por 48 horas.
                 </div>
             <?php endif; ?>
 
@@ -91,8 +92,8 @@ $avisoAtivo = $stmt->fetch();
                 </div>
 
                 <div class="form-group">
-                    <label for="mensagem">Mensagem do Pop-up:</label>
-                    <textarea id="mensagem" name="mensagem" rows="5" placeholder="Escreva aqui a mensagem completa que será exibida..." required style="width: 100%; padding: 12px; border-radius: 8px; border: none; font-size: 14px; outline: none;"></textarea>
+                    <label for="mensagem">Mensagem:</label>
+                    <textarea id="mensagem" name="mensagem" rows="5" placeholder="Escreva aqui a mensagem completa que será exibida..." required style="width: 100%; padding: 12px; border-radius: 8px; border: none; font-size: 14px; outline: none; color: #333;"></textarea>
                 </div>
 
                 <button type="submit" class="btn-salvar">
@@ -100,6 +101,35 @@ $avisoAtivo = $stmt->fetch();
                 </button>
             </form>
 
+            <!-- Lista de comunicados ativos nas últimas 48h -->
+            <hr style="margin: 25px 0; border: 0; border-top: 1px solid rgba(255,255,255,0.2);">
+            
+            <h3 style="margin-bottom: 15px; font-size: 16px;">
+                <i class="fa-regular fa-clock"></i> Comunicados Ativos (Últimas 48h)
+            </h3>
+
+            <?php if (count($avisosAtivos) > 0): ?>
+                <?php foreach ($avisosAtivos as $index => $aviso): ?>
+                    <div style="background: rgba(0,0,0,0.2); padding: 12px 15px; border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; text-align: left;">
+                        <div style="padding-right: 10px;">
+                            <strong><?php echo htmlspecialchars($aviso['titulo']); ?></strong>
+                            <?php if ($index === 0): ?>
+                                <span style="background: #27ae60; color: #fff; font-size: 11px; padding: 2px 6px; border-radius: 4px; margin-left: 6px;">Destaque no Pop-up</span>
+                            <?php endif; ?>
+                            <div style="font-size: 12px; opacity: 0.85; margin-top: 4px;">
+                                Publicado em: <?php echo date('d/m/Y \à\s H:i', strtotime($aviso['data_criacao'])); ?>
+                            </div>
+                        </div>
+                        <a href="comunicados.php?desativar=<?php echo $aviso['id']; ?>" 
+                           onclick="return confirm('Deseja remover este comunicado antes das 48h?')"
+                           style="background: #e74c3c; color: #fff; padding: 6px 10px; border-radius: 6px; text-decoration: none; font-size: 13px; white-space: nowrap;">
+                            <i class="fa-solid fa-trash"></i> Encerrar
+                        </a>
+                    </div>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <p style="font-size: 14px; opacity: 0.8;">Nenhum comunicado ativo nas últimas 48 horas.</p>
+            <?php endif; ?>
         </div>
     </main>
 </body>
