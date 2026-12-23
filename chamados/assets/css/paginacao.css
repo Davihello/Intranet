@@ -1,0 +1,35 @@
+/* Paginação da lista de chamados (carregado só em chamados.php) */
+.pager{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:18px 0 4px}
+.pager a,.pager .gap{min-width:36px;padding:6px 10px;text-align:center;border-radius:6px;text-decoration:none;font-weight:600;font-size:.9rem}
+.pager a{border:1px solid var(--borda,#d6e0ec);color:var(--azul,var(--verde,#14508f));background:#fff}
+.pager a:hover{background:var(--azul-claro,var(--menta-2,#eef3fa))}
+.pager a.on{background:var(--azul,var(--verde,#14508f));border-color:var(--azul,var(--verde,#14508f));color:#fff}
+.pager .gap{color:var(--suave,#566259)}
+@media(max-width:600px){.pager a{min-width:32px;padding:6px 8px}}
+
+/* Destaque de atraso na coluna "Dias" (pendentes: amarelo a partir de 15 dias, vermelho acima de 30) */
+.pill.warn{background:#fff1c9;color:#6b4e00;font-weight:700}
+.pill.late{background:#ffd9d5;color:#8c1a10;font-weight:700}
+
+/* Filtro por período na lista de chamados */
+.filters .periodo{display:flex;align-items:center;gap:6px;font-size:.9rem;color:var(--suave,#566259)}
+.filters .periodo input{width:auto}
+
+/* Pulsar na lista de chamados: status "Aberto" (vermelho) e "Em andamento" (amarelo) e atraso na coluna "Dias" (amarelo >= 15 dias, vermelho > 30) */
+@keyframes pulsar-vermelho{0%{box-shadow:0 0 0 0 rgba(198,40,40,.6)}70%{box-shadow:0 0 0 9px rgba(198,40,40,0)}100%{box-shadow:0 0 0 0 rgba(198,40,40,0)}}
+@keyframes pulsar-amarelo{0%{box-shadow:0 0 0 0 rgba(224,161,0,.65)}70%{box-shadow:0 0 0 9px rgba(224,161,0,0)}100%{box-shadow:0 0 0 0 rgba(224,161,0,0)}}
+.tbl .status.s-aberto{animation:pulsar-vermelho 1.8s ease-out infinite}
+.tbl .status.s-andamento{animation:pulsar-amarelo 2.2s ease-out infinite}
+.tbl .pill.warn{animation:pulsar-amarelo 2s ease-out infinite}
+.tbl .pill.late{animation:pulsar-vermelho 1.4s ease-out infinite}
+@media(prefers-reduced-motion:reduce){.tbl .status.s-aberto,.tbl .status.s-andamento,.tbl .pill.warn,.tbl .pill.late{animation:none}}
+@media print{.tbl .status.s-aberto,.tbl .status.s-andamento,.tbl .pill.warn,.tbl .pill.late{animation:none}}
+
+/* Resolução do problema na lista de chamados */
+.tbl .resol{display:block;margin-top:6px;padding:6px 9px;border-left:3px solid var(--ok,#2e9e57);background:#eef8f1;border-radius:4px;color:#1d2a22;font-size:.87rem;line-height:1.4}
+.tbl .resol.vazio{border-left-color:#b9c2bc;background:#f3f5f4;color:#566259}
+
+/* Fornecedor com link para o site de chamados dele (na lista de chamados) */
+.tbl a.forn-link{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
+.tbl a.forn-link:hover{color:var(--azul-2,var(--verde-2,#1d6ab0));text-decoration:underline}
+.tbl a.forn-link::after{content:" \2197";font-size:.78em;opacity:.7}

@@ -66,7 +66,7 @@ if (!isset($_SESSION['usuario'])) {
             <span>Cardápio</span>
         </a>
 
-        <a href="sistemas.php" class="tile bg-purple">
+        <a href="chamados\index.php" class="tile bg-purple">
             <i class="fa-solid fa-network-wired"></i>
             <span>Sistemas Integrados</span>
         </a>

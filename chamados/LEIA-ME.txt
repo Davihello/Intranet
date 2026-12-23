@@ -1,0 +1,123 @@
+SISTEMA DE CHAMADOS EXTERNOS - INSTITUTO ESTADUAL DO CÉREBRO PAULO NIEMEYER
+
+INSTALAÇÃO NOVA
+1) Copie a pasta para o servidor (Apache/Nginx com PHP 8.0+ e MySQL/MariaDB).
+2) Importe sql/schema.sql no MySQL (phpMyAdmin ou: mysql -u root -p < sql/schema.sql).
+3) Edite config.php com usuário/senha do MySQL.
+4) Abra http://seu-servidor/pasta/setup.php e crie o super administrador. Depois APAGUE setup.php.
+5) Entre por login.php.
+6) Logo: salve a imagem do cérebro como assets/img/logo.png (aparece no cabeçalho, ao lado do nome do hospital).
+
+ATUALIZAÇÃO DE UMA INSTALAÇÃO EXISTENTE
+1) Faça backup do banco.
+2) Execute sql/migracao_usuarios.sql (uma única vez).
+3) Substitua os arquivos do sistema pelos desta pasta (mantenha o seu config.php e o assets/img/logo.png).
+4) Todos precisam entrar novamente. O primeiro usuário cadastrado vira "Super administrador".
+
+USUÁRIOS
+- Menu "Usuários" (só o super administrador): criar, editar, redefinir senha, desativar/ativar e excluir.
+- Senha criada ou redefinida pelo administrador é provisória: a troca é exigida no primeiro acesso.
+- Cada usuário pode alterar a própria senha em "Alterar senha" (topo da página).
+- Desativar vale imediatamente, mesmo para quem está logado.
+
+AVISOS DE DATAS COMEMORATIVAS
+- Faixa no topo de todas as telas (inclusive login) com feriados e campanhas de saúde. Pode ser fechada pelo "x".
+- Arquivos: inc/datas.php (lista de datas e mensagens), assets/css/avisos.css (visual) e inc/header.php.
+- Para desligar: em inc/datas.php troque "const AVISOS_ATIVOS = true;" por false.
+- Pré-visualizar (super administrador): acrescente ?aviso_teste=2026-10-29 ao endereço de qualquer tela interna.
+- Árvore de Natal no cabeçalho de 1º/12 a 6/01: para desligar, em inc/datas.php troque "const ARVORE_NATAL = true;" por false.
+
+SEGURANCA, VALIDACOES E BACKUP
+- Erros: a tela mostra so uma mensagem amigavel com um codigo; o detalhe fica em logs/erros.log. Para ver erros na tela durante testes, acrescente "const DEBUG = true;" no config.php (e remova depois).
+- Arquivos .htaccess (raiz, inc, sql, logs, ferramentas) bloqueiam o acesso direto pelo navegador. Teste: abrir http://servidor/pasta/LEIA-ME.txt deve dar "Forbidden" (403).
+- Datas: o chamado nao aceita abertura futura, data inexistente nem resolucao anterior a abertura.
+- Lista de Chamados: pendentes aparecem em amarelo a partir de 15 dias e em vermelho acima de 30. Em Fornecedores ha o atalho "+ Chamado".
+- BACKUP: copie ferramentas/backup_banco.bat para FORA do htdocs (ex.: C:\backups), confira os caminhos no inicio do arquivo e execute uma vez com duplo clique para testar.
+  Para agendar todo dia as 23h, no Prompt de Comando como administrador:
+  schtasks /Create /SC DAILY /ST 23:00 /TN "Backup Chamados" /TR "C:\backups\backup_banco.bat"
+  Para restaurar: mysql -u root chamados_externos < C:\backups\chamados\ARQUIVO.sql
+
+PACOTES DE MELHORIAS (sem alterar o banco)
+SEGURANCA
+- Login: 8 erros em 15 minutos bloqueiam aquele IP por 15 minutos (controle em logs/login_tentativas.json).
+- Sessao encerrada apos 30 minutos sem atividade.
+- CSV protegido contra formulas do Excel.
+- setup.php se apaga sozinho depois de criar o super administrador.
+- ferramentas/criar_usuario_mysql.sql: cria um usuario MySQL proprio para o sistema (depois ajuste DB_USER/DB_PASS no config.php).
+- Menu "Auditoria" (so super administrador): registro de acoes (logs/acoes.log) - logins, chamados criados/editados/resolvidos/excluidos, usuarios, fornecedores e exportacoes.
+ROTINA
+- Lista de chamados: filtro por periodo de abertura (de/ate) e botao "Em andamento".
+- Cadastro do chamado: link para o site de chamados do fornecedor, "Duplicar" e "Imprimir ficha".
+PAINEL E RELATORIOS
+- Painel: frase com a comparacao do mes atual com o anterior e "Modo TV" (index.php?tv=1, recarrega a cada 2 minutos).
+- Relatorio mensal: botao "Exportar indicadores (CSV)".
+
+MODULO ESTOQUE DA TI
+1) Faca backup do banco e execute sql/migracao_estoque.sql (so cria tabelas novas; nada existente e alterado).
+2) Copie os arquivos novos: estoque.php, estoque_form.php, estoque_mov.php, estoque_historico.php, estoque_importar.php, inc/estoque.php, assets/css/estoque.css, e inc/header.php (menu Estoque).
+3) Trazer os dados do sistema antigo: la, use "EXCEL Completo"; aqui, Estoque > Importar planilha (so super administrador) e confirme a previa.
+4) Permissoes: super administrador cadastra, edita, ativa/desativa, importa e faz ajuste de inventario; usuarios comuns consultam e fazem entradas e saidas.
+5) Cada entrada, saida, ajuste e edicao fica no historico (Estoque > Visualizar mudancas) e na Auditoria.
+
+BUSCA NO TOPO
+- Campo de busca no menu de todas as telas (tecla "/" para ir direto a ele). Procura em protocolo, codigo, solicitacao, observacao e fornecedor; varias palavras = todas precisam aparecer.
+- Se o texto for um codigo ou protocolo exato e unico, abre direto o chamado. Tambem mostra equipamentos do estoque.
+- Arquivos: busca.php, assets/css/busca.css e inc/header.php.
+
+RESOLUCAO DO PROBLEMA
+1) Faca backup e execute sql/migracao_resolucao.sql (adiciona UMA coluna nova; nenhum dado e alterado) ANTES de copiar os arquivos.
+2) Copie: chamado_form.php, chamados.php, busca.php, relatorio.php, chamado_imprimir.php, assets/css/paginacao.css (e sql/schema.sql para novas instalacoes).
+3) Ao resolver um chamado (botao Resolver da lista ou status Resolvido no formulario) a descricao da resolucao e obrigatoria. Ela aparece na lista, na ficha impressa, no CSV, na busca e na tabela de fechados do relatorio mensal.
+4) Chamados ja resolvidos antes ficam com "Resolucao nao informada" ate serem editados (nao e obrigatorio preencher ao editar).
+
+ICONES ANIMADOS NOS STATUS
+- assets/css/status.css (novo) + inc/header.php: Aberto = ponto que pisca; Em andamento = anel que gira; Resolvido = check que aparece uma vez; Cancelado = x parado. Para desligar, remova a linha do status.css em inc/header.php.
+
+BARRA DE CARREGAMENTO NO LOGIN
+- Ao clicar em Entrar aparece uma barra com a porcentagem (cerca de 1,3 s) e em seguida o login e enviado normalmente. E um efeito visual: nao mede o tempo real do servidor.
+- Arquivos: login.php e assets/css/login.css. Para mudar a duracao, altere DURACAO (em milissegundos) no script do login.php.
+
+CODIGO DO FORNECEDOR NO ESTOQUE
+1) Backup e execute sql/migracao_estoque_codigo.sql (adiciona UMA coluna nova; nenhum dado e alterado) ANTES de copiar os arquivos.
+2) Copie: estoque.php, estoque_form.php, estoque_importar.php, busca.php (e sql/schema.sql / sql/migracao_estoque.sql para novas instalacoes).
+3) O codigo e digitado manualmente em Estoque > Cadastrar/Editar equipamento (so super administrador). Aparece na lista, no Excel, na importacao (coluna "Codigo do fornecedor"), na busca do topo e no filtro do estoque.
+
+RENUMERAR IDs DO ESTOQUE (A-Z)
+- Estoque > "Renumerar IDs (A-Z)" (so super administrador): numera os equipamentos de 1 a N seguindo a ordem alfabetica do nome. O historico acompanha. O de-para (ID antigo > novo) fica em logs/renumeracao_ids_DATA.csv.
+- Faca backup antes. Equipamentos cadastrados depois ficam no fim da numeracao; repita a tela para reordenar.
+
+EXCLUIR EQUIPAMENTO NO ESTOQUE
+- Em Estoque > Acoes, o super administrador agora tem o botao "Excluir" no lugar de "Desativar". Excluir tira o equipamento da lista, mas NAO apaga a linha: o ID continua reservado (nunca e reutilizado) e o historico de movimentacoes continua disponivel.
+- Para ver os excluidos: filtro "Excluidos" (ou "Todos"). Botao "Restaurar" devolve o equipamento com o MESMO ID. Nao exige mudanca no banco.
+
+QR CODE NO ESTOQUE (ENTRADA E BAIXA)
+- Estoque > "Etiquetas QR": escolha os equipamentos e imprima as etiquetas (QR + nome + ID). O QR abre estoque_qr.php?id=N: tela com saldo, botoes "- 1 Dar baixa" e "+ 1 Dar entrada" (um toque), outra quantidade, e "Desfazer" por 10 minutos. Cada toque atualiza o saldo e o historico na hora.
+- Requisitos: o celular precisa estar na mesma rede do servidor e a pessoa precisa estar logada (o sistema volta para o equipamento depois do login). Abra a tela de etiquetas pelo ENDERECO DA REDE (IP do servidor), nao por localhost. Se o IP mudar, os QR antigos deixam de funcionar: use um IP fixo ou fixe o endereco com  const URL_BASE = 'http://IP/chamados';  no config.php.
+- A biblioteca de QR (assets/js/qrcode.js, MIT) funciona sem internet.
+- Arquivos: estoque_qr.php, estoque_etiquetas.php, assets/js/qrcode.js, assets/css/estoque.css, inc/estoque.php, inc/bootstrap.php, login.php, estoque.php.
+
+ETIQUETAS PARA ZEBRA ZD220 (100 x 50 mm)
+- Estoque > Etiquetas QR: o formato padrao ja e "Zebra 100 x 50 mm" (uma etiqueta por pagina; o QR usa quadradinhos de 1 mm = 8 pontos a 203 dpi). Ha tambem o formato folha A4 (3 por linha).
+- Na impressao: driver ZDesigner ZD220, papel 100 x 50 mm, margens Nenhuma, escala 100%, sem cabecalhos/rodapes. Papel couche liso exige ribbon (modelo ZD220t, transferencia termica); o modelo ZD220d (termica direta) so imprime em etiqueta termica.
+
+- Se a etiqueta Zebra sair com o layout errado (texto quebrado em pedacos, borda tracejada, 2 folhas): o navegador esta usando um CSS antigo. Copie o estoque_etiquetas.php novo (ele ja traz os estilos da Zebra dentro da propria pagina) e pressione Ctrl+F5.
+
+FORNECEDOR COM LINK NA LISTA DE CHAMADOS
+- O nome do fornecedor vira link (abre em nova aba) quando ele tem "Site de chamados" cadastrado em Fornecedores (precisa comecar com http:// ou https://). Sem site, aparece so o nome.
+
+SETOR OBRIGATORIO NAS MOVIMENTACOES DO ESTOQUE
+1) Backup e execute sql/migracao_estoque_setor.sql ANTES de copiar os arquivos (cria a tabela "setores" com uma lista inicial e ADICIONA a coluna "setor" no historico; nada existente e alterado).
+2) Copie: estoque_qr.php, estoque_mov.php, estoque_historico.php, estoque_setores.php, estoque.php, inc/estoque.php, assets/css/estoque.css.
+3) Entrada e baixa (pela tela do QR Code e pelo formulario do estoque) exigem escolher o setor numa lista suspensa. O ajuste de inventario (so super administrador) nao exige setor.
+4) Estoque > Setores (so super administrador): inclua, renomeie, desative. A lista inicial e so um ponto de partida: ajuste aos setores reais do hospital.
+5) O historico (Visualizar mudancas) ganhou a coluna e o filtro por Setor, e o Excel do historico tambem.
+
+IMAGENS/CSS ATUALIZAM SOZINHOS NO CELULAR
+- As imagens (logo, rodape, favicon) e os CSS/JS principais carregam com ?v=data-de-modificacao. Ao trocar um arquivo (ex.: assets/img/rodape-direita.png, mantendo o mesmo nome), o navegador - inclusive o do celular - busca a versao nova na proxima visita.
+
+MENSAGENS IMPORTANTES E ANIVERSARIO
+1) Backup e execute sql/migracao_mensagens.sql ANTES de copiar os arquivos (cria as tabelas avisos e avisos_lidos e ADICIONA a coluna aniversario em usuarios; nada existente e alterado).
+2) Copie: mensagens.php, aviso_ciente.php, inc/mensagens.php, assets/css/mensagens.css, usuarios.php, inc/header.php, inc/bootstrap.php (e sql/schema.sql para novas instalacoes).
+3) Menu "Mensagens" (so super administrador): publique um "Aviso" (faixa amarela que a pessoa pode fechar) ou uma mensagem "Importante" (janela com "Li e estou ciente"; fica registrado quem leu e quando; veja em "Ciente"). Pode ter data de inicio e fim, ser desativada ou editada (com opcao de pedir nova confirmacao).
+4) Aniversario: em Usuarios, informe dia e mes de cada pessoa (sem o ano). No dia, ao entrar, aparece "Parabens, NOME!" uma vez por dia em cada aparelho. Previa (super administrador): acrescente ?aviso_teste=AAAA-MM-DD no endereco.
+5) No Painel em modo TV as mensagens importantes aparecem so como faixa e o aniversario nao aparece (para nao travar a tela).

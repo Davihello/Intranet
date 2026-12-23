@@ -1,0 +1,62 @@
+/* Módulo Estoque da TI */
+.tbl td.q-zero{background:#ff7b7b !important;font-weight:700}
+.tbl td.q-baixo{background:#ffe08a !important;font-weight:700}
+.grupo-botoes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+.mov-pos{color:#1f7a41;font-weight:700}
+.mov-neg{color:#c62828;font-weight:700}
+.est-info{background:var(--azul-claro,var(--menta-2,#eef3fa));border:1px solid var(--borda,#d6e0ec);border-radius:8px;padding:12px 14px;margin:6px 0 14px;text-align:center}
+.est-info b{font-size:1.15rem}
+
+/* Movimentação rápida (QR Code) */
+.qr-saldo{text-align:center;border:2px solid var(--borda,#d6e0ec);border-radius:14px;padding:12px;margin:8px 0 16px;background:#fff}
+.qr-saldo small{display:block;color:var(--suave,#566259)}
+.qr-saldo b{font-size:3.4rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.qr-saldo.q-zero{background:#ff7b7b}
+.qr-saldo.q-baixo{background:#ffe08a}
+.qr-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.qr-btns form{margin:0}
+.qr-btn{width:100%;padding:22px 8px;border:0;border-radius:14px;color:#fff;font:inherit;font-size:2rem;font-weight:700;cursor:pointer;line-height:1.1}
+.qr-btn span{display:block;font-size:.95rem;font-weight:600;margin-top:4px}
+.qr-saida{background:#c62828}
+.qr-entrada{background:#1f7a41}
+.qr-btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* Etiquetas com QR Code */
+.etiquetas{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:10px}
+.etq{border:1px dashed #8a948d;border-radius:4px;padding:3mm;display:flex;gap:3mm;align-items:center;break-inside:avoid;background:#fff}
+.etq .qr{flex:none;width:26mm;height:26mm}
+.etq .qr svg{width:100%;height:100%;display:block}
+.etq-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.etq-txt b{font-size:10.5pt;line-height:1.2;word-break:break-word}
+.etq-txt span{font-size:9pt;color:#333}
+@media(max-width:700px){.etiquetas{grid-template-columns:1fr}}
+@media print{
+  body.etiquetas-pg .topbar,body.etiquetas-pg .navbar,body.etiquetas-pg .aviso,body.etiquetas-pg .foot,.noprint{display:none !important}
+  body.etiquetas-pg .shell{border:0;box-shadow:none;margin:0;padding:0;max-width:none;width:100%}
+  .etiquetas{grid-template-columns:repeat(3,1fr);margin:0}
+}
+
+/* Formato Zebra ZD220: etiqueta de 100 x 50 mm, uma por página */
+body.formato-zebra .etiquetas{display:block}
+body.formato-zebra .etq{display:grid;grid-template-columns:auto 1fr;align-items:center;width:100mm;height:50mm;box-sizing:border-box;padding:3mm;gap:3mm;margin:0 auto 6mm;overflow:hidden}
+body.formato-zebra .etq .qr{width:auto;height:auto}
+body.formato-zebra .etq-txt{flex:1;min-width:0}
+body.formato-zebra .etq-txt b{font-size:13pt;line-height:1.15;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+body.formato-zebra .etq-txt .id{font-size:15pt;font-weight:700;margin-top:2mm;color:#000}
+body.formato-zebra .etq-txt span{font-size:10.5pt;color:#000}
+@media print{
+  html,body.formato-zebra{margin:0;background:#fff !important}
+  body.etiquetas-pg{display:block !important;min-height:0 !important}   /* o corpo do site é flex; isso atrapalharia a divisão em páginas */
+  body.etiquetas-pg .shell{display:block}
+  body.formato-zebra .etiquetas{display:block;margin:0}
+  body.formato-zebra .etq{margin:0;border:0;height:49.6mm;page-break-after:always;break-after:page}
+  body.formato-zebra .etq:last-child{page-break-after:auto;break-after:auto}
+}
+
+/* Campo de quantidade com botões - e + (tela do QR Code) */
+.campo{display:flex;flex-direction:column;gap:5px;font-size:.95rem;color:var(--suave,#566259);font-weight:600}
+.qtd-step{display:flex;gap:8px;align-items:stretch}
+.qtd-step input{text-align:center;font-size:1.5rem;font-weight:700;min-width:0}
+.qtd-b{flex:none;width:58px;border:2px solid var(--azul,var(--verde,#14508f));background:#fff;color:var(--azul,var(--verde,#14508f));border-radius:10px;font:inherit;font-size:1.7rem;font-weight:700;cursor:pointer}
+.qtd-b:active{background:var(--azul-claro,#eef3fa)}
+.form label small{font-weight:400}

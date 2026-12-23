@@ -1,0 +1,58 @@
+2026-12-21 05:35:58 | adm.sistema | 10.100.9.57 | login
+2026-12-21 05:41:53 | adm.sistema | 10.100.9.57 | logout
+2026-12-21 05:41:57 | adm.sistema | 10.100.9.57 | login
+2026-12-21 05:45:30 | adm.sistema | 10.100.9.57 | logout
+2026-12-21 06:12:23 | adm.sistema | 10.100.9.57 | login
+2026-12-21 06:15:49 | adm.sistema | 10.100.9.57 | logout
+2026-12-21 07:03:06 | bruna.sabrina | 10.100.9.23 | sessão encerrada por inatividade
+2026-12-21 07:03:09 | bruna.sabrina | 10.100.9.23 | login
+2026-12-21 07:03:28 | bruna.sabrina | 10.100.9.23 | chamado editado | id 21
+2026-12-21 08:17:15 | adm.sistema | 10.100.9.57 | login
+2026-12-21 08:18:13 | adm.sistema | 10.100.9.57 | mensagem criada | importante · Olá, regularize o pagamento para prosseguir a utilizar o sis
+2026-12-21 08:18:16 | adm.sistema | 10.100.9.57 | mensagem importante: ciente | id 1
+2026-12-21 08:18:20 | adm.sistema | 10.100.9.57 | logout
+2026-12-21 08:18:23 | adm.sistema | 10.100.9.57 | login
+2026-12-21 08:18:44 | adm.sistema | 10.100.9.57 | mensagem excluída | id 1
+2026-12-21 08:19:09 | adm.sistema | 10.100.9.57 | mensagem criada | aviso · Olá, esse é um teste do sistema!
+2026-12-21 08:19:17 | adm.sistema | 10.100.9.57 | logout
+2026-12-21 08:19:21 | adm.sistema | 10.100.9.57 | login
+2026-12-21 08:20:23 | adm.sistema | 10.100.9.57 | mensagem editada | id 2
+2026-12-21 08:21:30 | adm.sistema | 10.100.9.57 | mensagem editada | id 2
+2026-12-21 08:22:50 | adm.sistema | 10.100.9.57 | mensagem editada | id 2
+2026-12-21 08:23:05 | adm.sistema | 10.100.9.57 | logout
+2026-12-21 08:24:25 | david.sousa | 10.100.54.221 | login
+2026-12-21 08:24:47 | adm.sistema | 10.100.9.57 | login
+2026-12-21 08:32:37 | adm.sistema | 10.100.9.57 | logout
+2026-12-21 12:14:54 | bruna.sabrina | 10.100.9.23 | sessão encerrada por inatividade
+2026-12-21 12:15:01 | bruna.sabrina | 10.100.9.23 | login
+2026-12-21 12:23:39 | bruna.sabrina | 10.100.9.23 | chamado criado | fornecedor id 7 · protocolo OS-2026-002415
+2026-12-21 12:24:15 | bruna.sabrina | 10.100.9.23 | chamado editado | id 18
+2026-12-21 14:01:09 | bruna.sabrina | 10.100.9.23 | sessão encerrada por inatividade
+2026-12-22 05:43:12 | adm.sistema | 10.100.9.57 | login
+2026-12-22 05:46:49 | adm.sistema | 10.100.9.57 | mensagem editada | id 2
+2026-12-22 05:47:02 | adm.sistema | 10.100.9.57 | mensagem editada | id 2
+2026-12-22 05:47:38 | adm.sistema | 10.100.9.57 | mensagem editada | id 2
+2026-12-22 06:55:16 | adm.sistema | 10.100.9.57 | sessão encerrada por inatividade
+2026-12-22 06:55:21 | adm.sistema | 10.100.9.57 | login
+2026-12-22 06:55:45 | bruna.sabrina | 10.100.9.23 | login
+2026-12-22 06:56:21 | bruna.sabrina | 10.100.9.23 | mensagem criada | aviso · A equipe de TI do IECPN é nota 10, parabéns!
+2026-12-22 08:04:49 | adm.sistema | 10.100.9.57 | sessão encerrada por inatividade
+2026-12-22 08:04:53 | adm.sistema | 10.100.9.57 | login
+2026-12-22 08:04:59 | adm.sistema | 10.100.9.57 | logout
+2026-12-22 08:41:04 | adm.sistema | 10.100.9.57 | login
+2026-12-22 08:41:07 | adm.sistema | 10.100.9.57 | logout
+2026-12-22 10:50:03 | bruna.sabrina | 10.100.9.23 | sessão encerrada por inatividade
+2026-12-22 10:50:07 | bruna.sabrina | 10.100.9.23 | login
+2026-12-22 13:05:49 | bruna.sabrina | 10.100.9.23 | sessão encerrada por inatividade
+2026-12-22 13:06:37 | bruna.sabrina | 10.100.9.23 | login
+2026-12-23 05:56:59 | adm.sistema | 10.100.9.57 | login
+2026-12-23 06:24:28 | adm.sistema | 10.100.9.57 | logout
+2026-12-23 06:28:18 | adm.sistema | 10.100.9.57 | login
+2026-12-23 06:29:02 | adm.sistema | 10.100.9.57 | logout
+2026-12-23 07:43:41 | adm.sistema | 10.100.9.40 | login
+2026-12-23 07:46:14 | adm.sistema | 10.100.9.40 | logout
+2026-12-23 10:31:03 | - | ::1 | login falhou | admin.sistema
+2026-12-23 10:31:22 | - | ::1 | login falhou | admin.sistema
+2026-12-23 10:31:47 | adm.sistema | ::1 | login
+2026-12-23 10:35:23 | adm.sistema | ::1 | logout
+2026-12-23 10:40:18 | adm.sistema | 10.100.9.57 | login

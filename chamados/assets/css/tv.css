@@ -1,0 +1,9 @@
+/* Modo TV do Painel (carregado só com ?tv=1) */
+body.tv .navbar,body.tv .userbox{display:none !important}
+body.tv{font-size:1.1rem}
+body.tv .shell{max-width:1700px}
+body.tv .card{padding:24px}
+body.tv .card .num{font-size:3.4rem}
+body.tv .bars{height:300px}
+body.tv .tbl{font-size:1.05rem}
+.tv-rodape{text-align:center;color:var(--suave,#566259);font-size:.85rem;margin-top:18px}

@@ -1,0 +1,16 @@
+/* Faixa de datas comemorativas e campanhas */
+.aviso{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;padding:9px 44px 9px 16px;background:#fff;border-bottom:1px solid var(--borda,#d6e0ec);border-left:6px solid var(--aviso,#c0a46a);font-size:.92rem;line-height:1.35;color:var(--texto,#1d2a22);text-align:center}
+.aviso .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--aviso,#c0a46a)}
+.aviso button{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:transparent;font-size:1.3rem;line-height:1;cursor:pointer;color:var(--suave,#566259);padding:2px 8px;border-radius:4px}
+.aviso button:hover{background:rgba(0,0,0,.06)}
+@media print{.aviso{display:none !important}}
+
+/* Árvore de Natal no cabeçalho */
+.topbar-dir{display:flex;align-items:center;gap:16px;margin-left:auto;flex-wrap:wrap}
+.arvore{display:block;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.arvore .luz{animation:piscar 2.4s ease-in-out infinite}
+.arvore .luz:nth-of-type(2n){animation-delay:.8s}
+.arvore .luz:nth-of-type(3n){animation-delay:1.6s}
+@keyframes piscar{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.arvore .luz{animation:none}}
+@media print{.arvore{display:none}}

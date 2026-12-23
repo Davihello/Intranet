@@ -1,0 +1,9 @@
+/* Barra de carregamento da tela de login */
+.login-prog{margin-top:18px}
+.login-prog-topo{display:flex;justify-content:space-between;align-items:baseline;font-size:.9rem;color:var(--suave,#566259);margin-bottom:6px}
+.login-prog-topo b{font-size:1.15rem;color:var(--azul,var(--verde,#14508f));font-variant-numeric:tabular-nums}
+.login-prog-trilho{height:14px;border-radius:999px;background:#dbe5f0;overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.12)}
+.login-prog-barra{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--azul-esc,#0d3560),var(--azul-2,#1d6ab0) 60%,var(--dourado,#c0a46a));position:relative;overflow:hidden}
+.login-prog-barra::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-100%);animation:login-brilho 1s linear infinite}
+@keyframes login-brilho{to{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){.login-prog-barra::after{animation:none}}

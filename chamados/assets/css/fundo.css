@@ -1,0 +1,6 @@
+/* Fundo do site com doodles de cérebro (desenho em assets/img/doodles-cerebro.svg).
+   Para ficar mais forte ou mais discreto, mude só o --doodle-opacidade (0 = sem desenho, 1 = forte). */
+:root{--doodle-opacidade:.4}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("../img/doodles-cerebro.svg") repeat;background-size:340px 340px;opacity:var(--doodle-opacidade)}
+@media(max-width:700px){body::before{background-size:250px 250px}}
+@media print{body::before{display:none}}

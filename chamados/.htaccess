@@ -1,0 +1,7 @@
+# Protecao de arquivos internos (Apache 2.4)
+<FilesMatch "\.(sql|txt|log|bak|bat|md|ini)$">
+  Require all denied
+</FilesMatch>
+<Files "config.php">
+  Require all denied
+</Files>

@@ -1,0 +1,27 @@
+/* Estilos exclusivos do relatório mensal (carregado só em relatorio.php) */
+.rel .sub{color:var(--suave);font-size:.78rem;text-align:center;margin-top:2px}
+.rel-periodo{text-align:center;color:var(--suave);margin:-6px 0 16px;font-size:.9rem}
+.resumo{margin:0 0 6px;padding-left:22px;line-height:1.75}
+.resumo li::marker{color:var(--azul,var(--verde,#14508f))}
+
+.trend{display:flex;gap:14px;align-items:flex-end;height:200px;border-bottom:2px solid var(--borda);margin:34px 0 36px;padding:0 4px}
+.trend-col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;min-width:0}
+.trend-pair{height:100%;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:4px}
+.tb{position:relative;width:34%;max-width:34px;min-height:2px;border-radius:4px 4px 0 0}
+.tb-a{background:#9db8d3}
+.tb-f{background:var(--ok)}
+.tb i{position:absolute;top:-17px;left:-4px;right:-4px;text-align:center;font-style:normal;font-size:.78rem;font-weight:600}
+.trend-lbl{position:absolute;bottom:-24px;font-size:.72rem;color:var(--suave);white-space:nowrap}
+.sw-a{background:#9db8d3}
+.gerado{text-align:right;color:var(--suave);font-size:.8rem;margin-top:26px}
+
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff !important}
+  .navbar,.userbox,.noprint{display:none !important}
+  .shell{box-shadow:none;border:0;max-width:none;width:100%;margin:0;padding:0 4px}
+  .tbl tr,.card,.trend{break-inside:avoid}
+  h2{break-after:avoid}
+  .table-wrap{overflow:visible}
+  @page{margin:12mm}
+}

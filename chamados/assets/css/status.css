@@ -1,0 +1,16 @@
+/* Ícones animados ao lado do status (só CSS; o texto do status continua igual) */
+.status::before{content:"";display:inline-block;vertical-align:middle;box-sizing:border-box;margin-right:7px}
+/* Aberto: ponto que pisca */
+.status.s-aberto::before{width:.62em;height:.62em;border-radius:50%;background:#fff;animation:status-ponto 1.2s ease-in-out infinite}
+/* Em andamento: anel que gira */
+.status.s-andamento::before{width:.85em;height:.85em;border-radius:50%;border:2px solid rgba(43,33,0,.3);border-top-color:#2b2100;animation:status-girar .9s linear infinite}
+/* Resolvido: "check" que aparece uma vez */
+.status.s-resolvido::before{width:.38em;height:.72em;margin:0 9px 3px 4px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);animation:status-check .6s ease-out 1}
+/* Cancelado: "x" parado */
+.status.s-cancelado::before{content:"\00d7";width:auto;height:auto;font-weight:700;font-size:1.15em;line-height:1;margin-right:6px;vertical-align:-1px}
+
+@keyframes status-ponto{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.7)}}
+@keyframes status-girar{to{transform:rotate(360deg)}}
+@keyframes status-check{0%{transform:rotate(45deg) scale(0);opacity:0}60%{transform:rotate(45deg) scale(1.35);opacity:1}100%{transform:rotate(45deg) scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.status::before{animation:none !important}}
+@media print{.status::before{animation:none !important}}
