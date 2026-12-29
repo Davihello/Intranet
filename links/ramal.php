@@ -37,7 +37,7 @@ if (isset($pdo)) {
                 </section>
 
                <section class="atalhos">
-                    <h3>Retornar à página inicial</h3>
+                    <!-- <h3>Retornar à página inicial</h3> -->
                     <div class="cards">
                         <!-- <a href="../index.php">
                             <div class="card">
@@ -47,6 +47,21 @@ if (isset($pdo)) {
                         </a> -->
                     </div>
                 </section>
+                <!-- Aviso temporário: Nova Intranet em Obras -->
+                <div class="aviso-obras" role="status">
+                    <div class="aviso-obras-icone" aria-hidden="true">
+                        <!-- Ícone SVG de Placa / Cavalete de Obras -->
+                        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 9.5C4 8.67 4.67 8 5.5 8H18.5C19.33 8 20 8.67 20 9.5V14.5C20 15.33 19.33 16 18.5 16H5.5C4.67 16 4 15.33 4 14.5V9.5Z" fill="#FFD43B" stroke="#1F2937" stroke-width="1.6"/>
+                            <path d="M7.5 8L4.5 13M13 8L8.5 16M18.5 8L14 16M19.5 12.5L17.5 16" stroke="#1F2937" stroke-width="1.6" stroke-linecap="round"/>
+                            <path d="M7 16L5.5 21M17 16L18.5 21M7 8V5.5C7 4.95 7.45 4.5 8 4.5C8.55 4.5 9 4.95 9 5.5V8M15 8V5.5C15 4.95 15.45 4.5 16 4.5C16.55 4.5 17 4.95 17 5.5V8" stroke="#1F2937" stroke-width="1.6" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="aviso-obras-texto">
+                        <span class="aviso-obras-tag">EM OBRAS</span>
+                        <p>Em breve uma nova intranet</p>
+    </div>
+</div>
             </main>
         </div>  
         <div class="coluna-rolavel">
