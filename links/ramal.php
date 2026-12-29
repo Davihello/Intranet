@@ -26,7 +26,7 @@ if (isset($pdo)) {
         <div class="coluna-fixa">
             <header>
                 <div class="logo-area">
-                   <a href="../index.php"><img src="../img/logo-iec.png" alt="Logo IECérebro" class="logo"/></a>                    
+                  <!-- <a href="../index.php"><img src="../img/logo-iec.png" alt="Logo IECérebro" class="logo"/></a>    -->             
                 </div>
             </header>
 
@@ -36,20 +36,19 @@ if (isset($pdo)) {
                     <p>Qualidade, Humanização, Profissionalismo, Fidelização e Ética!</p>
                 </section>
 
-                <section class="atalhos">
+               <section class="atalhos">
                     <h3>Retornar à página inicial</h3>
                     <div class="cards">
-                        <a href="../index.php">
+                        <!-- <a href="../index.php">
                             <div class="card">
                                 <div class="icon">&#8592;</div>
                                 <span>PÁGINA INICIAL</span>
                             </div>
-                        </a>
+                        </a> -->
                     </div>
                 </section>
             </main>
-        </div>
-
+        </div>  
         <div class="coluna-rolavel">
             <section class="ramal-email" id="ramal-email">
                 <div class="ramal-paragrafo">
