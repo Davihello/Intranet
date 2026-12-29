@@ -1,255 +1,19 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
-
-/* Reset Básico */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body, html {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-}
-
-/* ============= Container Principal (Layout em 2 Colunas) ============= */
-
-.container-principal {
-    display: flex; 
-    height: 100vh;
-    width: 100%; 
-    overflow: hidden;
-    background-color: #EDEDED;
-}
-
-/* ================= Coluna Fixa (Esquerda) ================= */
-
-.coluna-fixa {
-    width: 38%;
-    min-width: 680px;
-    background-color: #3a91dc; 
-    padding: 15px; 
-    box-sizing: border-box; 
-    height: 100vh; 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    overflow-y: hidden; 
-    position: relative;
-    z-index: 0;
-}
-
-.coluna-fixa::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: url('../img/bg-medico-cerebro.png');
-    background-size: cover;
-    background-position: center 30%;
-    background-repeat: no-repeat;
-    opacity: 0.30;
-    z-index: -1;
-    pointer-events: none;
-}
-
-.coluna-fixa > header,
-.coluna-fixa > main {
-    position: relative;
-    z-index: 1;
-}
-
-/* ========== Cabeçalho Esquerda ========== */
-header {
-    width: 100%;
-    padding: 15px;
-    display: flex;
-    justify-content: center;
-}
-
-.logo-area {
-    width: 90%;
-    max-width: 900px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    cursor: pointer;
-}
-
-.logo-area img {
-    border-radius: 10px;
-}
-
-.logo {
-    height: 80px;
-}
-
-.dev-button {
-    background-color: #d9f0ff;
-    color: #000;
-    border: none;
-    border-radius: 6px;
-    padding: 8px 16px;
-    cursor: pointer;
-    font-weight: 500;
-    transition: 0.2s;
-}
-
-.dev-button:hover {
-    transform: translateY(-2px);
-    background-color: #D2FD9C;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-}
-
-/* ========== Título e Textos Esquerda ========== */
-.welcome h1 {
-    font-size: 2.0em;
-    margin-top: 30px;
-    line-height: 1.4;
-    color: #ffffff;
-}
-
-.welcome p {
-    color: #d9f0ff;
-    margin-top: 10px;
-    font-size: 1.2rem;
-}
-
-/* ======== Configuração da seção dos atalhos =========*/
-.atalhos {
-    margin-top: 10px;
-    margin-bottom: 10px;
-    width: 100%;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-section a { 
-    text-decoration: none;
-}
-
-.atalhos h3 {
-    color: #D2FD9C;
-    font-size: 1.5rem;
-    margin-bottom: 25px;
-}
-
-.logo-central {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    max-width: 260px !important;
-    height: auto;
-    margin: 5px auto;
-    overflow: hidden;
-    background: transparent !important;
-    border-radius: 0;
-    box-shadow: none;
-}
-
-.img-logo {
-    width: 100%;
-    height: auto;
-    display: block;
-    background: transparent !important;
-    box-shadow: none;
-    margin: 0;
-    border-radius: 0;
-}
-
-/* Consulta de mídia para dispositivos móveis (telas menores que 768px) */
-@media (max-width: 768px) {
-    .logo-central {
-        max-width: 90%;             /* Usa 90% da largura da tela no celular */
-        margin: 10px auto;           /* Menos margem no celular */
-        border-radius: 10px;         /* Bordas um pouco menos arredondadas */
-    }
-}
-
-/* Cards de Atalho */
-.cards {
-    display: flex;
-    justify-content: center; 
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    width: 100%;
-    max-width: 660px;
-    margin: 0 auto; 
-}
-
-.card {
-    background-color: #d9f0ff;
-    color: #222;
-    width: 100%;
-    height: 101px;
-    border-radius: 10px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-weight: 600;
-    font-size: 0.85rem;
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.card:hover {
-    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-    background-color: #D2FD9C;
-    transform: translateY(-15px);
-}
-
-.cards a {
-    text-decoration: none;
-    display: block;
-    flex: 0 0 calc(25% - 8px); 
-    min-width: 130px;
-    max-width: 150px;
-}
-
-.icon {
-    font-size: 2rem;
-    margin-bottom: 10px;
-}
-
-.img-telefone {
-    display: flex;
-    width: 45px;
-}
-
-/* ================= Coluna Rolável (Direita) ================= */
-
-.coluna-rolavel {
-    width: 62%; 
-    overflow-y: auto; 
-    background-color: #f9fbfe;
-    /* Doodle estilo WhatsApp (mini cérebros, neurônios, sinapses, EEG e pesquisa) */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%23244b85' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round' opacity='0.15'%3E%3C!-- Cerebro visto de lado (perfil com giros, cerebelo e tronco) --%3E%3Cg transform='rotate(-8 38 36)'%3E%3Cpath d='M24 38c-4.2 0-7.5-3.2-7.5-7.2 0-2.6 1.4-4.9 3.6-6.2-.5-5 3.4-9.4 8.6-9.4 1.9 0 3.7.6 5.1 1.7 1.7-1.8 4.1-2.9 6.8-2.9 5.2 0 9.5 4.1 9.5 9.2 0 1.7-.5 3.2-1.2 4.5 1.9 1.4 3.1 3.7 3.1 6.2 0 4.3-3.5 7.6-7.8 7.6H24z'/%3E%3C!-- Cerebelo e tronco cerebral --%3E%3Cpath d='M36 41.5c0 3.6 3 6 6.5 6 3 0 5.4-1.8 6-4.5M40 44.5h5.5M32.5 41.5l-1 7.5M35.5 41.5l-.8 7.5'/%3E%3C!-- Sulcos / Giros laterais --%3E%3Cpath d='M25 28.5c3-1.8 6.5-.6 8.4 1.8M37 22.5c2.4 1.4 3.6 3.8 3 6.5M42 34.5c-3 0-5.4-1.8-6.5-4.2M23 34c2.2.8 4.8.4 6.5-1.2M44 25c1.8.8 3 2.5 2.8 4.5'/%3E%3C/g%3E%3C!-- Neuronio (corpo celular, nucleo, dendritos e axonio) --%3E%3Cg transform='rotate(12 112 46)'%3E%3Ccircle cx='106' cy='42' r='5.2'/%3E%3Ccircle cx='106' cy='42' r='1.8'/%3E%3Cpath d='M102 38.5l-8-5.8M97.5 35.2l-4.5 1.2M102.5 46l-7 7M106 36.8l-1.2-8M110 38.5l7-6.8M114 34l3.5 1.2M110.5 44.8l16 11'/%3E%3Cpath d='M126.5 55.8l4.5-2.3M126.5 55.8l2.3 5'/%3E%3Ccircle cx='93.2' cy='32.2' r='1.4'/%3E%3Ccircle cx='95' cy='53.5' r='1.4'/%3E%3Ccircle cx='117.5' cy='31.2' r='1.3'/%3E%3Ccircle cx='131.5' cy='53' r='1.4'/%3E%3Ccircle cx='129.2' cy='61.5' r='1.4'/%3E%3C/g%3E%3C!-- Lampada --%3E%3Cg transform='rotate(-6 74 112)'%3E%3Cpath d='M83.5 107a9.5 9.5 0 1 0-13.2 8.8v3.9h7.4v-3.9A9.5 9.5 0 0 0 83.5 107z'/%3E%3Cpath d='M71.5 123h5M72.5 126h3M72.5 119.5l1.5-5 1.5 5'/%3E%3Cpath d='M74 92.5v-3.2M85.5 97l2.3-2.3M62.5 97l-2.3-2.3M88.5 107h3.2M56.3 107h3.2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-    background-repeat: repeat;
-    background-size: 120px 120px; /* Tamanho pequeno estilo WhatsApp */
-    background-attachment: local; /* Rola junto com o conteúdo da direita */
-}
+/* ============= Específico da Home (index.php) ============= */
 
 /* Carrossel */
 .carousel {
     position: relative;
-    width: 88%;
-    max-width: 1080px;
-    height: 550px;
+    width: 90%;
+    max-width: 1020px;
+    aspect-ratio: 16 / 9;
+    max-height: 520px;
+    flex-shrink: 0;
     margin: 0 auto 30px;
     overflow: hidden;
     border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
     border: 2px solid rgba(255, 255, 255, 0.1);
+    background-color: #e9eef5;
 }
 
 .carousel-inner {
@@ -262,10 +26,9 @@ section a {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background-color: rgba(0, 0, 0, 0.4);
+    background-color: rgba(0, 0, 0, 0.45);
     color: white;
-    font-size: 24px;
-    padding: 16px;
+    font-size: 22px;
     border: none;
     cursor: pointer;
     border-radius: 50%;
@@ -274,12 +37,12 @@ section a {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 50px;
-    height: 50px;
+    width: 44px;
+    height: 44px;
 }
 
-.prev { left: 0px; }
-.next { right: 0px; }
+.prev { left: 10px; }
+.next { right: 10px; }
 
 .prev:hover, .next:hover {
     background-color: rgba(44, 94, 140, 0.9);
@@ -288,8 +51,7 @@ section a {
 
 .slide {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
     opacity: 0;
@@ -306,12 +68,12 @@ section a {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    background-color: #f0f0f0;
+    background-color: #e9eef5;
 }
 
 /* Seção Acessos / MV */
 .acessos {
-    padding: 30px 15px;
+    padding: 25px 15px;
     text-align: center;
 }
 
@@ -319,24 +81,22 @@ section a {
     margin-bottom: 25px;
 }
 
-
 .logos-cerebro {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 20px;
+    gap: 18px;
     flex-wrap: wrap;
 }
 
 .logo-pixeon {
-    width: 90%; /* Ajuste fino se necessário */
+    width: 90%;
 }
-
 
 .logos-cerebro-bg {
     background-color: #e1f1ff;
-    width: 150px;
-    height: 150px;
+    width: clamp(120px, 11vw, 150px);
+    height: clamp(120px, 11vw, 150px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -348,17 +108,17 @@ section a {
 
 .logos-cerebro-bg:hover {
     transform: translateY(-5px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
 /* Seção NEP */
 .nep {
-    margin: 40px auto;
+    margin: 30px auto;
     text-align: center;
 }
 
 .nep img {
-    margin: 15px;
+    margin: 15px auto;
     border-radius: 15px;
     max-width: 90%;
     height: auto;
@@ -367,71 +127,54 @@ section a {
 
 .nep img:hover {
     transform: translateY(-5px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
-/*========== Container da Seção Contra-Cheque ==========*/
-/* Container do Banner do Contra-Cheque */
+/* Banner Contra-Cheque */
 .banner-container {
-    max-width: 680px; /* Largura reduzida para ficar mais uniforme com os outros blocos */
+    width: 90%;
+    max-width: 680px;
     margin: 20px auto;
-    overflow: hidden; /* Corta o excesso do zoom nas bordas */
+    overflow: hidden;
     border-radius: 16px;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-    background-color: transparent;
 }
 
 .banner-link {
     display: block;
     width: 100%;
-    text-decoration: none;
     overflow: hidden;
 }
 
-/* Imagem Preenchendo Totalmente + Efeito Zoom no Hover */
 .banner-img {
     width: 100%;
-    height: 100%;
     max-height: 340px;
-    object-fit: cover; /* Preenchimento total do container */
+    object-fit: cover;
     display: block;
     border-radius: 16px;
     transition: transform 0.4s ease, filter 0.3s ease;
 }
 
-/* Efeito de Zoom na Imagem ao Passar o Mouse */
 .banner-container:hover .banner-img {
-    transform: scale(1.05); /* Aplica o zoom suave */
-    filter: brightness(1.03); /* Leve realce de brilho no hover */
+    transform: scale(1.05);
+    filter: brightness(1.03);
 }
 
 .banner-container:hover {
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
 }
 
-/* Título Acima do Banner */
-.coluna-rolavel h2 {
-    text-align: center;
-    font-size: 1.5rem;
-    color: #244b85;
-    margin-top: 30px;
-    margin-bottom: 10px;
-}
-
-
-
-
-/* ========== Seção Ramal e E-mail ========== */
+/* Seção Ramal e E-mail na Home */
 .ramal-email {
     text-align: center;
-    padding: 30px 15px;
+    padding: 25px 15px;
 }
 
 .logos-ramal-email {
     display: flex;
-    flex-direction: row;
     justify-content: center;
-    margin: 25px 0;
+    flex-wrap: wrap;
+    margin: 20px 0;
 }
 
 .logos-ramal-email-bg {
@@ -444,43 +187,5 @@ section a {
 
 .logos-ramal-email-bg:hover {
     transform: translateY(-5px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
-
-/* ========== Rodapé ========== */
-.final {
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    background-color: #EDEDED;
-    padding: 30px;
-    margin-top: 30px;
-}
-
-.final img {
-  margin-left: 15px;
-}
-
-
-.final h3 {
-    font-size: 14px;
-    color: #444;
-}
-
-
-/* Responsivo */
-@media (max-width: 768px) {
-    .container-principal {
-        flex-direction: column;
-        overflow-y: auto;
-    }
-    .coluna-fixa, .coluna-rolavel {
-        width: 100%;
-        min-width: 100%;
-        height: auto;
-    }
-    .carousel {
-        height: 250px;
-    }
-}
-

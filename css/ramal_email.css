@@ -1,232 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+/* ============= Específico de Ramais (links/ramal.php) ============= */
 
-html {
-    scroll-behavior: smooth;
-}
-
-/* Reset geral */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
-}
-
-body, html {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-}
-
-/* ============= Container principal (Flexbox) ============= */
-.container-principal {
-    display: flex;
-    height: 100vh;
-    width: 100%;
-    overflow: hidden;
-    background-color: #EDEDED;
-}
-
-/* ================ Coluna fixa (barra lateral azul mais enxuta) ================ */
-.coluna-fixa {
-    width: 28%;              /* Reduzido de 48% para 28% */
-    min-width: 300px;        /* Reduzido de 680px para 300px */
-    max-width: 420px;        /* Evita ficar larga demais em monitores ultrawide */
-    background-color: #3a91dc;
-    padding: 20px;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    overflow-y: auto;        /* Permite rolar se a tela for muito baixa na vertical */
-    position: relative;
-    z-index: 0;
-    color: white;
-    flex-shrink: 0;
-}
-
-/* Marca d'água de fundo da coluna fixa */
-.coluna-fixa::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: url('../img/bg-medico-cerebro.png');
-    background-size: cover;
-    background-position: center 30%;
-    background-repeat: no-repeat;
-    opacity: 0.30;
-    z-index: -1;
-    pointer-events: none;
-}
-
-.coluna-fixa > header,
-.coluna-fixa > main {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-}
-
-/* Cabeçalho da coluna fixa */
-header {
-    width: 100%;
-    padding: 10px 0;
-    display: flex;
-    justify-content: center;
-}
-
-.logo-area {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-}
-
-.logo-area img {
-    border-radius: 10px;
-}
-
-.logo {
-    height: 65px;
-}
-
-.dev-button {
-    background-color: #d9f0ff;
-    color: #000;
-    border: none;
-    border-radius: 6px;
-    padding: 8px 16px;
-    cursor: pointer;
-    font-weight: 500;
-    transition: 0.2s;
-}
-
-.dev-button:hover {
-    transform: translateY(-2px);
-    background-color: #D2FD9C;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-}
-
-/* Título principal proporcional à nova largura */
-.welcome h1 {
-    font-size: 1.5rem;
-    margin-top: 25px;
-    line-height: 1.35;
-}
-
-.welcome p {
-    color: #d9f0ff;
-    font-weight: 300;
-    margin-top: 10px;
-    font-size: 0.95rem;
-    line-height: 1.4;
-}
-
-/* Atalhos */
-.atalhos {
-    margin-top: 30px;
-    margin-bottom: 10px;
-    width: 100%;
-}
-
-section a {
-    text-decoration: none;
-}
-
-.atalhos h3 {
-    color: #D2FD9C;
-    font-size: 1.1rem;
-    margin-bottom: 15px;
-}
-
-/* Logo central */
-.logo-central {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    max-width: 200px !important;
-    height: auto;
-    margin: 5px auto;
-    overflow: hidden;
-    background: transparent !important;
-}
-
-.img-logo {
-    width: 100%;
-    height: auto;
-    display: block;
-    background: transparent !important;
-}
-
-/* Cards do atalho */
-.cards {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    width: 100%;
-    margin: 0 auto;
-}
-
-.cards a {
-    text-decoration: none;
-    display: block;
-    min-width: 130px;
-    max-width: 160px;
-}
-
-.card {
-    background-color: #d9f0ff;
-    color: #222;
-    width: 100%;
-    height: 90px;
-    padding: 10px 15px;
-    border-radius: 10px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-weight: 600;
-    font-size: 0.85rem;
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.card:hover {
-    background-color: #D2FD9C;
-    transform: translateY(-6px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-}
-
-.icon {
-    font-size: 1.6rem;
-    margin-bottom: 6px;
-}
-
-/* ====== Coluna com rolagem (ocupa automaticamente o resto da tela) ====== */
+/* Remove padding extra no topo da coluna direita para aproveitar melhor a tela */
 .coluna-rolavel {
-    flex: 1;                 /* Pega os ~72% restantes sem estourar 100% */
-    min-width: 0;            /* Evita quebra horizontal em tabelas */
-    overflow-y: auto;
-    background-color: #f9fbfe;
-
-    /* Doodle estilo WhatsApp: cérebro de lado (perfil), neurônio e lâmpada */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%23244b85' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round' opacity='0.10'%3E%3C!-- Cerebro visto de lado (perfil com giros, cerebelo e tronco) --%3E%3Cg transform='rotate(-8 38 36)'%3E%3Cpath d='M24 38c-4.2 0-7.5-3.2-7.5-7.2 0-2.6 1.4-4.9 3.6-6.2-.5-5 3.4-9.4 8.6-9.4 1.9 0 3.7.6 5.1 1.7 1.7-1.8 4.1-2.9 6.8-2.9 5.2 0 9.5 4.1 9.5 9.2 0 1.7-.5 3.2-1.2 4.5 1.9 1.4 3.1 3.7 3.1 6.2 0 4.3-3.5 7.6-7.8 7.6H24z'/%3E%3Cpath d='M36 41.5c0 3.6 3 6 6.5 6 3 0 5.4-1.8 6-4.5M40 44.5h5.5M32.5 41.5l-1 7.5M35.5 41.5l-.8 7.5'/%3E%3Cpath d='M25 28.5c3-1.8 6.5-.6 8.4 1.8M37 22.5c2.4 1.4 3.6 3.8 3 6.5M42 34.5c-3 0-5.4-1.8-6.5-4.2M23 34c2.2.8 4.8.4 6.5-1.2M44 25c1.8.8 3 2.5 2.8 4.5'/%3E%3C/g%3E%3C!-- Neuronio (corpo celular, nucleo, dendritos e axonio) --%3E%3Cg transform='rotate(12 112 46)'%3E%3Ccircle cx='106' cy='42' r='5.2'/%3E%3Ccircle cx='106' cy='42' r='1.8'/%3E%3Cpath d='M102 38.5l-8-5.8M97.5 35.2l-4.5 1.2M102.5 46l-7 7M106 36.8l-1.2-8M110 38.5l7-6.8M114 34l3.5 1.2M110.5 44.8l16 11'/%3E%3Cpath d='M126.5 55.8l4.5-2.3M126.5 55.8l2.3 5'/%3E%3Ccircle cx='93.2' cy='32.2' r='1.4'/%3E%3Ccircle cx='95' cy='53.5' r='1.4'/%3E%3Ccircle cx='117.5' cy='31.2' r='1.3'/%3E%3Ccircle cx='131.5' cy='53' r='1.4'/%3E%3Ccircle cx='129.2' cy='61.5' r='1.4'/%3E%3C/g%3E%3C!-- Lampada --%3E%3Cg transform='rotate(-6 74 112)'%3E%3Cpath d='M83.5 107a9.5 9.5 0 1 0-13.2 8.8v3.9h7.4v-3.9A9.5 9.5 0 0 0 83.5 107z'/%3E%3Cpath d='M71.5 123h5M72.5 126h3M72.5 119.5l1.5-5 1.5 5'/%3E%3Cpath d='M74 92.5v-3.2M85.5 97l2.3-2.3M62.5 97l-2.3-2.3M88.5 107h3.2M56.3 107h3.2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-    background-repeat: repeat;
-    background-size: 140px 140px;
-    background-attachment: local;
-
-    color: #000;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    overscroll-behavior-y: contain;
+    padding-top: 0;
 }
 
-/* Sessão Ramal e Email */
 .ramal-email {
     height: auto;
     padding: 35px 20px 15px 20px;
@@ -239,8 +17,8 @@ section a {
 
 .logos-ramal-email {
     display: flex;
-    flex-direction: row;
     justify-content: center;
+    flex-wrap: wrap;
     margin: 15px 0;
 }
 
@@ -254,13 +32,13 @@ section a {
 
 .logos-ramal-email-bg:hover {
     transform: translateY(-5px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-/* Barra de busca alinhada com a tabela */
+/* Área da Busca + Tabela ocupando os 72% com destaque */
 .tabela {
-    width: 90%;
-    max-width: 1100px;
+    width: 92%;
+    max-width: 1150px;
     margin: 0 auto 40px auto;
     flex: 1;
 }
@@ -287,11 +65,9 @@ input[type="text"]:focus {
     box-shadow: 0 0 6px rgba(58, 145, 220, 0.3);
 }
 
-/* Tabela responsiva com fundo sólido para leitura limpa sobre o doodle */
 .table-container {
     width: 100%;
     overflow-x: auto;
-    padding: 0;
     background-color: #ffffff;
     border-radius: 10px;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
@@ -323,82 +99,8 @@ tr:hover {
     background-color: #e0effc;
 }
 
-/* Footer final */
-.final {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    gap: 30px;
-    background-color: #EDEDED;
-    padding: 30px 40px;
-    margin-top: auto;
-}
-
-.final h3 {
-    font-size: 0.95rem;
-    font-weight: 500;
-    color: #333;
-}
-
-/* ========================================================= */
-/* RESPONSIVIDADE (Tablets e Celulares - até 992px)          */
-/* ========================================================= */
 @media (max-width: 992px) {
-    .container-principal {
-        flex-direction: column;
-        height: auto;
-        min-height: 100vh;
-        overflow: visible;
-    }
-
-    .coluna-fixa {
-        width: 100%;
-        min-width: 100%;
-        max-width: 100%;
-        height: auto;
-        padding: 20px 15px;
-        overflow: visible;
-    }
-
-    .welcome h1 {
-        font-size: 1.35rem;
-        margin-top: 10px;
-    }
-
-    .welcome p {
-        font-size: 0.9rem;
-    }
-
-    .atalhos {
-        margin-top: 15px;
-    }
-
-    .card {
-        height: 65px;
-        flex-direction: row;
-        gap: 8px;
-    }
-
-    .icon {
-        margin-bottom: 0;
-        font-size: 1.3rem;
-    }
-
-    .coluna-rolavel {
-        width: 100%;
-        height: auto;
-        overflow-y: visible;
-    }
-
     .search-box {
         max-width: 100%;
-    }
-
-    .final {
-        flex-direction: column;
-        text-align: center;
-        gap: 15px;
-        padding: 25px 15px;
     }
 }

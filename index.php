@@ -10,7 +10,8 @@ include('db/conexao.php');
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Intranet - IECPN</title>
-    <link rel="stylesheet" href="css/index.css?=1.1">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/index.css">
     <link rel="icon" type="image/png" href="img/img-cerebro.png">
     <!-- EMBREVE.... <link rel="stylesheet" href="css/contraCheque.css">  -->
     <link rel="stylesheet" href="css/comunicado.css">

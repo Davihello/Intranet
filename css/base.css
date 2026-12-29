@@ -1,0 +1,450 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+/* ============= Reset Geral ============= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* ============= Estrutura Base (2 Colunas) ============= */
+.container-principal {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    background-color: #EDEDED;
+}
+
+/* ============= Coluna Fixa Azul (Padrão: Home 35%) ============= */
+.coluna-fixa {
+    width: 35%;
+    min-width: 310px;
+    max-width: 560px;
+    background-color: #3a91dc;
+    padding: 15px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: relative;
+    z-index: 0;
+    color: #ffffff;
+    flex-shrink: 0;
+}
+
+/* Modo Enxuto (28%): Mais destaque para a área branca (Ramais e páginas internas) */
+.coluna-fixa.compacta {
+    width: 28%;
+    min-width: 300px;
+    max-width: 420px;
+    padding: 20px;
+}
+
+.coluna-fixa::-webkit-scrollbar {
+    width: 6px;
+}
+
+.coluna-fixa::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+}
+
+/* Marca d'água da coluna azul */
+.coluna-fixa::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url('../img/bg-medico-cerebro.png');
+    background-size: cover;
+    background-position: center 30%;
+    background-repeat: no-repeat;
+    opacity: 0.30;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.coluna-fixa > header,
+.coluna-fixa > main {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+}
+
+/* ============= Cabeçalho e Logos da Barra Azul ============= */
+header {
+    width: 100%;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+}
+
+.logo-area {
+    width: 95%;
+    max-width: 900px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    cursor: pointer;
+}
+
+/* Centraliza o logo quando a página não tiver botões no topo */
+.coluna-fixa.compacta .logo-area {
+    justify-content: center;
+}
+
+.logo-area img {
+    border-radius: 10px;
+}
+
+.logo {
+    height: clamp(52px, 5vw, 76px);
+}
+
+.coluna-fixa.compacta .logo {
+    height: 65px;
+}
+
+.dev-button {
+    background-color: #d9f0ff;
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 13px;
+    font-size: clamp(0.75rem, 0.9vw, 0.9rem);
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.dev-button:hover {
+    transform: translateY(-2px);
+    background-color: #D2FD9C;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.logo-central {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: clamp(145px, 14vw, 240px) !important;
+    height: auto;
+    margin: 5px auto;
+    overflow: hidden;
+    background: transparent !important;
+}
+
+.coluna-fixa.compacta .logo-central {
+    max-width: 200px !important;
+}
+
+.img-logo {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: transparent !important;
+}
+
+/* ============= Textos de Boas-Vindas ============= */
+.welcome h1 {
+    font-size: clamp(1.25rem, 1.7vw, 1.9rem);
+    margin-top: 15px;
+    line-height: 1.35;
+    color: #ffffff;
+}
+
+.coluna-fixa.compacta .welcome h1 {
+    font-size: 1.5rem;
+    margin-top: 22px;
+}
+
+.welcome p {
+    color: #d9f0ff;
+    margin-top: 8px;
+    font-size: clamp(0.85rem, 1.05vw, 1.15rem);
+    line-height: 1.4;
+}
+
+.coluna-fixa.compacta .welcome p {
+    font-weight: 300;
+    font-size: 0.95rem;
+}
+
+/* ============= Cards de Atalhos ============= */
+.atalhos {
+    margin-top: 16px;
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+section a {
+    text-decoration: none;
+}
+
+.atalhos h3 {
+    color: #D2FD9C;
+    font-size: clamp(1.05rem, 1.3vw, 1.4rem);
+    margin-bottom: 15px;
+}
+
+.coluna-fixa.compacta .atalhos h3 {
+    font-size: 1.1rem;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+    gap: 10px;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    justify-content: center;
+}
+
+/* No modo compacto (poucos botões, como "Voltar ao Início"), mantém centralizado sem esticar demais */
+.coluna-fixa.compacta .cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.cards a {
+    text-decoration: none;
+    display: block;
+    width: 100%;
+}
+
+.coluna-fixa.compacta .cards a {
+    width: auto;
+    min-width: 130px;
+    max-width: 160px;
+}
+
+.card {
+   background-color: #d9f0ff;
+    color: #222;
+    width: 100%;
+    height: clamp(80px, 9vh, 100px);
+    padding: 8px 6px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-weight: 600;
+    font-size: clamp(0.74rem, 0.85vw, 0.85rem);
+    line-height: 1.15;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.coluna-fixa.compacta .card {
+    height: 90px;
+    padding: 10px 15px;
+}
+
+.card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    background-color: #D2FD9C;
+    transform: translateY(-6px);
+}
+
+.icon {
+    font-size: clamp(1.5rem, 1.8vw, 1.95rem);
+    margin-bottom: 6px;
+}
+
+.img-telefone {
+   display: block;
+    width: clamp(28px, 2.4vw, 34px);
+    height: clamp(28px, 2.4vw, 34px);
+    object-fit: contain;
+    margin: 0 auto;
+    flex-shrink: 0;
+}
+
+
+/* ============= Placa Temporária: Em Obras ============= */
+.aviso-obras {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 95%;
+    max-width: 350px;
+    margin: 16px auto 8px auto;
+    padding: 10px 14px;
+    background: rgba(16, 42, 76, 0.78);
+    backdrop-filter: blur(6px);
+    border: 1.5px solid #ffd43b;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+    text-align: left;
+    overflow: hidden;
+}
+
+.aviso-obras::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: repeating-linear-gradient(-45deg, #ffd43b, #ffd43b 8px, #1f2937 8px, #1f2937 16px);
+}
+
+.aviso-obras-icone {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background-color: #fff3bf;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.aviso-obras-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.aviso-obras-tag {
+    display: inline-block;
+    width: fit-content;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    background-color: #ffd43b;
+    color: #1f2937;
+    padding: 1px 7px;
+    border-radius: 4px;
+}
+
+.aviso-obras-texto p {
+    margin: 0 !important;
+    font-size: 0.85rem !important;
+    font-weight: 600;
+    color: #ffffff !important;
+    line-height: 1.25;
+}
+
+/* ============= Coluna Rolável Direita (Doodle Padrão) ============= */
+.coluna-rolavel {
+    flex: 1;
+    min-width: 0;
+    height: 100vh;
+    padding: 24px 0 0 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    color: #000;
+    display: flex;
+    flex-direction: column;
+    background-color: #f9fbfe;
+
+    /* Doodle: cérebro de lado, neurônio e lâmpada */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%23244b85' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round' opacity='0.15'%3E%3Cg transform='rotate(-8 38 36)'%3E%3Cpath d='M24 38c-4.2 0-7.5-3.2-7.5-7.2 0-2.6 1.4-4.9 3.6-6.2-.5-5 3.4-9.4 8.6-9.4 1.9 0 3.7.6 5.1 1.7 1.7-1.8 4.1-2.9 6.8-2.9 5.2 0 9.5 4.1 9.5 9.2 0 1.7-.5 3.2-1.2 4.5 1.9 1.4 3.1 3.7 3.1 6.2 0 4.3-3.5 7.6-7.8 7.6H24z'/%3E%3Cpath d='M36 41.5c0 3.6 3 6 6.5 6 3 0 5.4-1.8 6-4.5M40 44.5h5.5M32.5 41.5l-1 7.5M35.5 41.5l-.8 7.5'/%3E%3Cpath d='M25 28.5c3-1.8 6.5-.6 8.4 1.8M37 22.5c2.4 1.4 3.6 3.8 3 6.5M42 34.5c-3 0-5.4-1.8-6.5-4.2M23 34c2.2.8 4.8.4 6.5-1.2M44 25c1.8.8 3 2.5 2.8 4.5'/%3E%3C/g%3E%3Cg transform='rotate(12 112 46)'%3E%3Ccircle cx='106' cy='42' r='5.2'/%3E%3Ccircle cx='106' cy='42' r='1.8'/%3E%3Cpath d='M102 38.5l-8-5.8M97.5 35.2l-4.5 1.2M102.5 46l-7 7M106 36.8l-1.2-8M110 38.5l7-6.8M114 34l3.5 1.2M110.5 44.8l16 11'/%3E%3Cpath d='M126.5 55.8l4.5-2.3M126.5 55.8l2.3 5'/%3E%3Ccircle cx='93.2' cy='32.2' r='1.4'/%3E%3Ccircle cx='95' cy='53.5' r='1.4'/%3E%3Ccircle cx='117.5' cy='31.2' r='1.3'/%3E%3Ccircle cx='131.5' cy='53' r='1.4'/%3E%3Ccircle cx='129.2' cy='61.5' r='1.4'/%3E%3C/g%3E%3Cg transform='rotate(-6 74 112)'%3E%3Cpath d='M83.5 107a9.5 9.5 0 1 0-13.2 8.8v3.9h7.4v-3.9A9.5 9.5 0 0 0 83.5 107z'/%3E%3Cpath d='M71.5 123h5M72.5 126h3M72.5 119.5l1.5-5 1.5 5'/%3E%3Cpath d='M74 92.5v-3.2M85.5 97l2.3-2.3M62.5 97l-2.3-2.3M88.5 107h3.2M56.3 107h3.2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 120px 120px;
+    background-attachment: local;
+}
+
+.coluna-rolavel h2 {
+    text-align: center;
+    font-size: clamp(1.25rem, 1.5vw, 1.5rem);
+    color: #244b85;
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+/* ============= Rodapé Padrão ============= */
+.final {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    background-color: #EDEDED;
+    padding: 25px 30px;
+    margin-top: auto;
+}
+
+.final img {
+    max-width: 100%;
+    height: auto;
+}
+
+.final h3 {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #444;
+    text-align: center;
+}
+
+/* ============= Responsividade Universal (Monitores estreitos / Mobile) ============= */
+@media (max-width: 992px) {
+    body, html {
+        overflow: auto;
+        height: auto;
+    }
+
+    .container-principal {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+    }
+
+    .coluna-fixa,
+    .coluna-fixa.compacta {
+        width: 100%;
+        min-width: 100%;
+        max-width: 100%;
+        height: auto;
+        padding: 20px 15px;
+        overflow: visible;
+    }
+
+    .coluna-rolavel {
+        width: 100%;
+        height: auto;
+        overflow-y: visible;
+    }
+
+    .card,
+    .coluna-fixa.compacta .card {
+        height: 68px;
+        flex-direction: row;
+        gap: 8px;
+    }
+
+    .icon {
+        margin-bottom: 0;
+        font-size: 1.35rem;
+    }
+
+    .final {
+        flex-direction: column;
+        gap: 15px;
+        padding: 25px 15px;
+    }
+}
