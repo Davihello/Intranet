@@ -215,5 +215,7 @@ include('db/conexao.php');
     <script src="js/scrollsuave.js"></script>
     <script src="js/cardapio.js"></script>
     </script>
+
+    <script src="js/clima.js"></script>
 </body>
 </html>
