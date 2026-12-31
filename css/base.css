@@ -450,14 +450,15 @@ section a {
 }
 
 
-/* Barra Superior de Data, Hora e Clima */
+/* Barra Superior Institucional - Azul e Dourado */
 #widget-clima-topo {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-    min-height: 36px;
-    background: linear-gradient(90deg, #0f172a 0%, #1e293b 100%);
+    min-height: 46px;
+    background: linear-gradient(90deg, #0b1f3a 0%, #12345d 50%, #0b1f3a 100%);
+    border-bottom: 2px solid #d4af37; /* Filete dourado institucional */
     color: #f8fafc;
     display: flex;
     align-items: center;
@@ -467,52 +468,76 @@ section a {
     font-family: Arial, sans-serif;
     font-size: 12px;
     z-index: 10000;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 3px 10px rgba(11, 31, 58, 0.35);
     flex-wrap: wrap;
     gap: 8px;
 }
 
-/* Empurra o conteúdo do site para baixo para não ficar escondido atrás da barra */
 body.com-barra-clima {
-    padding-top: 36px;
+    padding-top: 48px;
 }
 
 .wt-esquerda,
 .wt-direita {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     flex-wrap: wrap;
 }
 
 .wt-data-hora {
-    font-weight: 600;
-    color: #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.wt-data {
+    font-size: 13px;
+    color: #e6ecf5;
+    font-weight: 500;
+}
+
+/* Relógio grande e em destaque (dourado) */
+.wt-relogio-destaque {
+    font-size: 20px;
+    font-weight: 700;
+    color: #f3d270; /* Dourado claro para ótima leitura no azul escuro */
+    background: rgba(212, 175, 55, 0.14);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    padding: 3px 12px;
+    border-radius: 6px;
+    letter-spacing: 1px;
+    font-variant-numeric: tabular-nums;
 }
 
 .wt-item {
-    color: #cbd5e1;
+    color: #dbe4f0;
 }
 
 .wt-destaque {
     color: #ffffff;
 }
 
+.wt-destaque strong {
+    color: #f3d270; /* Temperatura em dourado */
+}
+
 .wt-cidade {
-    color: #94a3b8;
+    color: #c5d1e0;
     font-size: 11px;
 }
 
 .wt-sep {
-    color: #475569;
+    color: #d4af37; /* Separadores em dourado */
+    opacity: 0.6;
 }
 
 .wt-loading {
-    color: #94a3b8;
+    color: #c5d1e0;
     font-style: italic;
 }
 
-/* Ajuste para telas menores (celular/tablet) */
+/* Ajuste para celular/tablet */
 @media (max-width: 768px) {
     #widget-clima-topo {
         justify-content: center;
@@ -521,7 +546,11 @@ body.com-barra-clima {
         font-size: 11px;
     }
 
+    .wt-relogio-destaque {
+        font-size: 16px;
+    }
+
     body.com-barra-clima {
-        padding-top: 56px;
+        padding-top: 74px;
     }
 }
