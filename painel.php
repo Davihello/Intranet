@@ -91,5 +91,7 @@ if (!isset($_SESSION['usuario'])) {
             <span>Controle de Alterações</span>
         </a>
     </div>
+
+    <script src="js/clima.js"></script>
 </body>
 </html>
