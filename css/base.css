@@ -448,3 +448,80 @@ section a {
         padding: 25px 15px;
     }
 }
+
+
+/* Barra Superior de Data, Hora e Clima */
+#widget-clima-topo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 36px;
+    background: linear-gradient(90deg, #0f172a 0%, #1e293b 100%);
+    color: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 20px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    z-index: 10000;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Empurra o conteúdo do site para baixo para não ficar escondido atrás da barra */
+body.com-barra-clima {
+    padding-top: 36px;
+}
+
+.wt-esquerda,
+.wt-direita {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.wt-data-hora {
+    font-weight: 600;
+    color: #e2e8f0;
+}
+
+.wt-item {
+    color: #cbd5e1;
+}
+
+.wt-destaque {
+    color: #ffffff;
+}
+
+.wt-cidade {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.wt-sep {
+    color: #475569;
+}
+
+.wt-loading {
+    color: #94a3b8;
+    font-style: italic;
+}
+
+/* Ajuste para telas menores (celular/tablet) */
+@media (max-width: 768px) {
+    #widget-clima-topo {
+        justify-content: center;
+        text-align: center;
+        padding: 6px 10px;
+        font-size: 11px;
+    }
+
+    body.com-barra-clima {
+        padding-top: 56px;
+    }
+}
