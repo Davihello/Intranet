@@ -1,0 +1,209 @@
+/* Barra Superior Institucional - Azul e Dourado com Efeito de Vidro */
+#widget-clima-topo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 48px;
+    background: linear-gradient(
+        90deg,
+        rgba(11, 31, 58, 0.88) 0%,
+        rgba(18, 52, 93, 0.84) 50%,
+        rgba(11, 31, 58, 0.88) 100%
+    );
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 2px solid #d4af37;
+    color: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    box-sizing: border-box;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    z-index: 10000;
+    box-shadow: 0 4px 16px rgba(11, 31, 58, 0.28);
+    gap: 16px;
+    transition: transform 0.3s ease;
+}
+
+#widget-clima-topo.wt-recolhido {
+    transform: translateY(-42px);
+}
+
+#widget-clima-topo.wt-recolhido .wt-toggle {
+    position: fixed;
+    top: 48px;
+    right: 16px;
+    background: rgba(11, 31, 58, 0.9);
+    border: 1px solid #d4af37;
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+}
+
+body.com-barra-clima {
+    padding-top: 48px;
+    transition: padding-top 0.3s ease;
+}
+
+body.barra-clima-recolhida {
+    padding-top: 6px;
+}
+
+.wt-esquerda {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.wt-data {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: #e6ecf5;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.wt-relogio-destaque {
+    font-size: 19px;
+    font-weight: 700;
+    color: #f3d270;
+    background: rgba(212, 175, 55, 0.14);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    padding: 2px 12px;
+    border-radius: 6px;
+    letter-spacing: 1px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.wt-pisca {
+    animation: wtBlink 1s step-start infinite;
+}
+
+@keyframes wtBlink {
+    50% {
+        opacity: 0.25;
+    }
+}
+
+.wt-centro {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+}
+
+.wt-ticker-track {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    will-change: transform;
+    animation: wtScroll 32s linear infinite;
+}
+
+.wt-centro:hover .wt-ticker-track {
+    animation-play-state: paused;
+}
+
+.wt-ticker-item {
+    color: #e2e8f0;
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 0 6px;
+}
+
+.wt-sep {
+    color: #d4af37;
+    font-size: 9px;
+    margin: 0 12px;
+    opacity: 0.75;
+}
+
+@keyframes wtScroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.wt-direita {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.wt-temp-badge {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #f3d270;
+    font-size: 14px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    padding: 3px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.wt-svg {
+    width: 15px;
+    height: 15px;
+    color: #d4af37;
+    flex-shrink: 0;
+}
+
+.wt-toggle {
+    background: transparent;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 6px;
+    color: #d4af37;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.wt-toggle:hover {
+    background: rgba(212, 175, 55, 0.18);
+}
+
+@media (max-width: 768px) {
+    #widget-clima-topo {
+        padding: 0 10px;
+        gap: 8px;
+    }
+
+    .wt-data {
+        display: none;
+    }
+
+    .wt-relogio-destaque {
+        font-size: 15px;
+        padding: 2px 8px;
+    }
+
+    .wt-temp-badge {
+        font-size: 12px;
+        padding: 2px 7px;
+    }
+
+    body.com-barra-clima {
+        padding-top: 74px;
+    }
+}

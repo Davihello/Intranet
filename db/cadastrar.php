@@ -1,6 +1,6 @@
 <?php
 session_start();
-
+require_once 'registrar_log.php';
 // Verifica se NÃO está logado ou se NÃO é Administrador
 if (!isset($_SESSION['usuario']) || $_SESSION['perfil'] !== 'admin') {
     echo "<script>

@@ -1,0 +1,338 @@
+.coluna-rolavel .tut-wrap {
+    width: 95%;
+    max-width: 1320px;
+    margin: 8px auto 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.coluna-rolavel .tut-breadcrumb {
+    font-size: 0.85rem;
+    color: #475569;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+.coluna-rolavel .tut-breadcrumb a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.coluna-rolavel .tut-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.coluna-rolavel .tut-topbar h1 {
+    font-size: clamp(1.45rem, 2.2vw, 2rem);
+    color: #0f172a;
+    text-align: left;
+    margin: 0;
+}
+.coluna-rolavel .tut-busca {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 6px 12px;
+    min-width: min(100%, 380px);
+}
+.coluna-rolavel .tut-busca input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 0.9rem;
+    color: #0f172a;
+    background: transparent;
+}
+
+.coluna-rolavel .tut-cats {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.coluna-rolavel .tut-cat-pill {
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    color: #1e293b;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+.coluna-rolavel .tut-cat-pill.ativo {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #fff;
+}
+
+.coluna-rolavel .tut-main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 20px;
+    align-items: start;
+}
+
+.coluna-rolavel .tut-palco {
+    background: #fff;
+    border: 1px solid #dbeafe;
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+.coluna-rolavel .tut-cabecalho-doc h2 {
+    text-align: left;
+    margin: 0 0 14px;
+    font-size: 1.2rem;
+    color: #0f172a;
+}
+
+/* Stepper */
+.coluna-rolavel .tut-stepper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #e2e8f0;
+}
+.coluna-rolavel .tut-step-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 0.8rem;
+    color: #475569;
+    text-align: center;
+}
+.coluna-rolavel .tut-step-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    background: #e2e8f0;
+    color: #334155;
+}
+.coluna-rolavel .tut-step-btn.ativo .tut-step-num {
+    background: #1d4ed8;
+    color: #fff;
+}
+.coluna-rolavel .tut-step-btn.ativo {
+    color: #0f172a;
+    font-weight: 700;
+}
+
+/* Corpo do passo */
+.coluna-rolavel .tut-passo-grid {
+    display: grid;
+    grid-template-columns: minmax(260px, 1.15fr) minmax(240px, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+.coluna-rolavel .tut-midia-box {
+    position: relative;
+    background: #f1f5f9;
+    border-radius: 12px;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    aspect-ratio: 16 / 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.coluna-rolavel .tut-midia-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+}
+.coluna-rolavel .tut-zoom-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.coluna-rolavel .tut-kicker {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #1d4ed8;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+.coluna-rolavel .tut-passo-info h3 {
+    font-size: 1.25rem;
+    color: #0f172a;
+    margin: 4px 0 8px;
+}
+.coluna-rolavel .tut-passo-info p {
+    color: #334155;
+    line-height: 1.55;
+    font-size: 0.94rem;
+}
+.coluna-rolavel .tut-btn-acao {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 12px 0;
+    padding: 9px 14px;
+    border-radius: 8px;
+    background: #eff6ff;
+    border: 1px solid #93c5fd;
+    color: #1d4ed8;
+    font-weight: 600;
+    font-size: 0.88rem;
+    text-decoration: none;
+}
+.coluna-rolavel .tut-topicos {
+    margin: 8px 0 12px 18px;
+    color: #1e293b;
+    font-size: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.coluna-rolavel .tut-alerta {
+    background: #fef9c3;
+    border-left: 4px solid #eab308;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    color: #422006;
+}
+
+.coluna-rolavel .tut-nav-passos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid #e2e8f0;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.coluna-rolavel .tut-btn-nav {
+    padding: 9px 16px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+.coluna-rolavel .tut-btn-nav.primario {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #fff;
+}
+.coluna-rolavel .tut-rodape-passo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    font-size: 0.84rem;
+    color: #475569;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Coluna lateral direita */
+.coluna-rolavel .tut-side {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.coluna-rolavel .tut-box {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 16px;
+}
+.coluna-rolavel .tut-box h4 {
+    font-size: 0.98rem;
+    color: #0f172a;
+    margin-bottom: 10px;
+}
+.coluna-rolavel .tut-indice-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 6px 4px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    color: #334155;
+}
+.coluna-rolavel .tut-indice-item.ativo {
+    font-weight: 700;
+    color: #1d4ed8;
+}
+.coluna-rolavel .tut-rel-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+.coluna-rolavel .tut-rel-card {
+    display: block;
+    padding: 10px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #0f172a;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+.coluna-rolavel .tut-suporte {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: #334155;
+}
+
+/* Modal ampliar imagem */
+.tut-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.82);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 20000;
+    padding: 20px;
+}
+.tut-lightbox.aberto { display: flex; }
+.tut-lightbox img {
+    max-width: 95vw;
+    max-height: 88vh;
+    border-radius: 10px;
+    background: #fff;
+}
+
+@media (max-width: 1080px) {
+    .coluna-rolavel .tut-main-grid,
+    .coluna-rolavel .tut-passo-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -164,28 +164,132 @@
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
 }
 
-/* Seção Ramal e E-mail na Home */
+/* ============= Cards Modernos: Ramais, Emails e ONA ============= */
+
 .ramal-email {
     text-align: center;
-    padding: 25px 15px;
+    margin: 30px auto 40px auto;
+}
+
+.ramal-email h1,
+.ramal-email h5 {
+    text-align: center;
 }
 
 .logos-ramal-email {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    margin: 20px 0;
+    gap: 22px;
+    margin-top: 22px;
 }
 
-.logos-ramal-email-bg {
-    background-color: #d9f0ff;
-    border-radius: 20px;
-    margin: 5px 10px;
-    padding: 15px;
-    transition: 0.2s;
+.card-servico {
+    width: 195px;
+    padding: 24px 18px;
+    border-radius: 18px;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.logos-ramal-email-bg:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+.card-servico:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 30px rgba(22, 58, 109, 0.14);
+    border-color: #3a91dc;
+}
+
+.card-servico .icone-badge {
+    width: 68px;
+    height: 68px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.25s ease;
+}
+
+.card-servico:hover .icone-badge {
+    transform: scale(1.08);
+}
+
+.card-servico .icone-badge svg {
+    width: 34px;
+    height: 34px;
+}
+
+/* sessão ramal e email */
+.card-email .icone-badge {
+    background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+    color: #0284c7;
+}
+
+.card-ramal .icone-badge {
+    background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+    color: #16a34a;
+}
+
+.card-ona .icone-badge {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    color: #d97706;
+}
+
+.card-servico h3 {
+    margin: 2px 0 0 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: 0.4px;
+}
+
+.card-servico span {
+    font-size: 0.8rem;
+    color: #64748b;
+    text-align: center;
+    line-height: 1.3;
+}
+
+/* ============= Seção Banner: Tutoriais e Guias ============= */
+.tutoriais-banner {
+    width: 90%;
+    max-width: 850px;
+    margin: 30px auto 20px auto;
+    text-align: center;
+}
+
+.banner-tut-link {
+    display: block;
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.banner-tut-link:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 34px rgba(15, 23, 42, 0.24);
+}
+
+.banner-tut-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+.texto-tutoriais {
+    margin-top: 12px;
+}
+
+.texto-tutoriais h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1e293b;
 }

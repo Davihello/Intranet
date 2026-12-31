@@ -103,6 +103,7 @@ header.header-painel {
     font-weight: 800; 
     letter-spacing: -0.5px;
     text-transform: uppercase;
+    text-align: center !important;
 }
 
 /* Paleta de Degradês Modernos */

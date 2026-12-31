@@ -1,6 +1,6 @@
 <?php
 session_start();
-
+require_once 'db/registrar_log.php';
 if (!isset($_SESSION['usuario'])) {
     header("Location: login.html");
     exit();

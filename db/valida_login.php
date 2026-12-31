@@ -45,7 +45,7 @@ if (isset($_POST['usuario']) && isset($_POST['senha'])) {
         // Se o usuário não existir ou a senha estiver incorreta
         echo "<script>
                 alert('Usuário ou senha inválidos. Entre em contato com o Admin.');
-                window.location.href = '../login.html';
+                window.location.href = '../login.php';
               </script>";
         exit();
 

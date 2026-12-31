@@ -1,8 +1,8 @@
 document.addEventListener("DOMContentLoaded", function () {
-    // Coordenadas (São João de Meriti - RJ)
+    // Coordenadas (Centro do rio - RJ)
     const latitude = -22.77;
     const longitude = -43.37;
-    const cidade = "São João de Meriti - RJ";
+    const cidade = "Centro do Rio - RJ";
 
     // Mensagens institucionais extras que passam no letreiro (edite como quiser)
     const avisosFixos = [

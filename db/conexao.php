@@ -4,7 +4,7 @@ $db      = 'db_intranet'; // Nome da sua base de dados
 $user    = 'root';        // Usuário do banco
 $pass    = '';            // Senha do banco
 $charset = 'utf8mb4';
-
+date_default_timezone_set('America/Sao_Paulo');
 $dsn = "mysql:host=$host;dbname=$db;charset=$charset";
 $options = [
     PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION, // Transforma erros do MySQL em exceções tratáveis

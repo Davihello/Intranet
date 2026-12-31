@@ -1,4 +1,5 @@
 <?php
+
 session_start();
 
 // Trava de segurança: apenas admin acessa
@@ -9,7 +10,7 @@ if (!isset($_SESSION['usuario']) || $_SESSION['perfil'] !== 'admin') {
           </script>";
     exit();
 }
-
+require_once 'registrar_log.php';
 require_once 'conexao.php';
 
 // Processa a Exclusão do Usuário

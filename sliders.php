@@ -3,7 +3,7 @@ session_start();
 
 // Importa a conexão via PDO ($pdo)
 require_once 'db/conexao.php';
-
+require_once 'db/registrar_log.php';
 // BLOCO DE EXCLUSÃO (Com Prepared Statements PDO)
 if (isset($_GET['deletar'])) {
     $id = (int)$_GET['deletar'];
@@ -23,7 +23,7 @@ if (isset($_GET['deletar'])) {
     // 2. Remove o registro do banco de dados
     $stmtDelete = $pdo->prepare("DELETE FROM db_sliders WHERE id = :id");
     $stmtDelete->execute([':id' => $id]);
-
+    registrarLog($pdo, 'Slider', 'excluiu', 'removeu um slide');
     header("Location: sliders.php");
     exit();
 }
@@ -65,7 +65,7 @@ if (isset($_FILES['arquivo']) && $_FILES['arquivo']['error'] === 0) {
         // Grava no banco via PDO
         $stmtInsert = $pdo->prepare("INSERT INTO db_sliders (imagem) VALUES (:imagem)");
         $stmtInsert->execute([':imagem' => $novo_nome]);
-        
+        registrarLog($pdo, 'Slider', 'adicionou', 'adicionou um slide');
         imagedestroy($origem);
         imagedestroy($destino);
 
@@ -81,6 +81,7 @@ if (isset($_FILES['arquivo']) && $_FILES['arquivo']['error'] === 0) {
     <title>Gerenciar Sliders - Modern Admin</title>
     <link rel="icon" type="image/png" href="img/img-cerebro.png" sizes="64x64px">
     <link rel="stylesheet" href="css/sliders.css">
+    <link rel="stylesheet" href="css/widget-clima.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>

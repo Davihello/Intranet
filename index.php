@@ -11,6 +11,7 @@ include('db/conexao.php');
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Intranet - IECPN</title>
     <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/widget-clima.css">
     <link rel="stylesheet" href="css/index.css">
     <link rel="icon" type="image/png" href="img/img-cerebro.png">
     <!-- EMBREVE.... <link rel="stylesheet" href="css/contraCheque.css">  -->
@@ -78,7 +79,7 @@ include('db/conexao.php');
                           </div>
                       </a>
 
-                      <a href="./links/tutoriais.html">
+                      <a href="./links/tutoriais.php">
                           <div class="card">
                             <div class="icon"><img src="img/livro.png" alt="central" class="img-telefone"></div>
                             <span>Tutoriais</span>
@@ -165,6 +166,7 @@ include('db/conexao.php');
                 <br>
                 <h3>Priorize utilizar o navegador Cent Browser para acessar o MV</h3>
             </section>
+
             <!-- EM BREVE RH 
             <h2>Novo Portal de Contra-Cheques</h2>
             <div class="banner-container" id="contra-cheque">
@@ -182,22 +184,96 @@ include('db/conexao.php');
                 </div>                    
             </section>
 
+            <section class="tutoriais-banner" id="tutoriais-banner">
+                <h2>Tutoriais e Guias</h2>
+                <a href="links/tutoriais.php" class="banner-tut-link">
+                    <img src="img/banner-tutoriais.png" alt="Guia Passo a Passo de Sistemas - Acessar Central de Tutoriais" class="banner-tut-img">
+                </a>
+                <div class="texto-tutoriais">
+                    <h4>Tire suas dúvidas rapidamente e aprenda o passo a passo de cada ferramenta!</h4>
+                </div>
+            </section>
+
             <section class="ramal-email" id="ramal-email">
-                <h1>Ramais e Emails</h1>
-                <h5>Listagem de Emails corporativos e ramais IECPN</h5>
+                <h1>Ramais, Emails e Certificações</h1>
+                <h5>Listagem de Emails corporativos e ramais e muito mais IECPN</h5>
+
                 <div class="logos-ramal-email">
-                    <div class="logos-ramal-email-bg">
-                        <a href="links/email.html"><img src="img/icone-email.png" alt="" height="80px" width="100px"></a>
+                    <!-- EMAIL -->
+                    <a href="links/email.php" class="card-servico card-email">
+                        <div class="icone-badge">
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <rect
+                                    x="2"
+                                    y="4"
+                                    width="20"
+                                    height="16"
+                                    rx="3"
+                                    fill="currentColor"
+                                    fill-opacity="0.14"
+                                />
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                            </svg>
+                        </div>
                         <h3>EMAIL</h3>
-                    </div>
-                    <div class="logos-ramal-email-bg">
-                        <a href="links/ramal.php"><img src="img/icone-ramal.png" alt="" height="80px" width="90px"></a>
+                        <span>Contatos corporativos</span>
+                    </a>
+
+                    <!-- RAMAL -->
+                    <a href="links/ramal.php" class="card-servico card-ramal">
+                        <div class="icone-badge">
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.81.37 1.6.72 2.34a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.74.35 1.53.6 2.34.72A2 2 0 0 1 22 16.92z"
+                                    fill="currentColor"
+                                    fill-opacity="0.14"
+                                />
+                            </svg>
+                        </div>
                         <h3>RAMAL</h3>
-                    </div>
-                    <div class="logos-ramal-email-bg">
-                        <a href="links/ona.html"><img src="img/ona-prancheta.png" alt="" height="80px" width="100px"></a>
+                        <span>Lista interna de setores</span>
+                    </a>
+
+                    <!-- ONA -->
+                    <a href="links/ona.html" class="card-servico card-ona">
+                        <div class="icone-badge">
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                                    fill="currentColor"
+                                    fill-opacity="0.14"
+                                />
+                                <polyline points="14 2 14 8 20 8" />
+                                <path d="m9 15 2 2 4-4" />
+                            </svg>
+                        </div>
                         <h3>ONA</h3>
-                    </div>
+                        <span>Qualidade e certificação</span>
+                    </a>
                 </div>
             </section>
 

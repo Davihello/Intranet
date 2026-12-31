@@ -12,7 +12,7 @@ if (!isset($_SESSION['usuario']) || $_SESSION['perfil'] !== 'admin') {
 
 // Como o arquivo já está dentro de db/, chama conexao.php direto
 require_once 'conexao.php';
-
+require_once 'registrar_log.php';
 // 1. ADICIONAR NOVO RAMAL
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao']) && $_POST['acao'] === 'adicionar') {
     $setor = trim($_POST['setor']);
@@ -21,6 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao']) && $_POST['ac
     if ($setor !== '' && $ramal !== '') {
         $stmt = $pdo->prepare("INSERT INTO db_ramais (setor, ramal) VALUES (:setor, :ramal)");
         $stmt->execute([':setor' => $setor, ':ramal' => $ramal]);
+        registrarLog($pdo, 'Ramais', 'adicionou', "cadastrou o ramal {$ramal} ({$setor})");
         header("Location: gerenciar_ramais.php?msg=adicionado");
         exit();
     }
@@ -35,6 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao']) && $_POST['ac
     if ($id > 0 && $setor !== '' && $ramal !== '') {
         $stmt = $pdo->prepare("UPDATE db_ramais SET setor = :setor, ramal = :ramal WHERE id = :id");
         $stmt->execute([':setor' => $setor, ':ramal' => $ramal, ':id' => $id]);
+        registrarLog($pdo, 'Ramais', 'editou', "atualizou o ramal do setor {$setor}");
         header("Location: gerenciar_ramais.php?msg=atualizado");
         exit();
     }
@@ -45,6 +47,7 @@ if (isset($_GET['excluir'])) {
     $id = (int)$_GET['excluir'];
     $stmt = $pdo->prepare("DELETE FROM db_ramais WHERE id = :id");
     $stmt->execute([':id' => $id]);
+    registrarLog($pdo, 'Ramais', 'excluiu', "excluiu o ramal ID {$setor}");
     header("Location: gerenciar_ramais.php?msg=excluido");
     exit();
 }

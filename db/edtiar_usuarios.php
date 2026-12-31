@@ -12,7 +12,7 @@ if (!isset($_SESSION['usuario']) || $_SESSION['perfil'] !== 'admin') {
 
 // Importa a conexão PDO dentro da pasta db/
 require_once 'conexao.php';
-
+require_once 'registrar_log.php';
 $idEdit = (int)($_GET['id'] ?? 0);
 
 // Processa a atualização dos dados via POST

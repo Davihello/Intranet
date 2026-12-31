@@ -9,7 +9,7 @@ if (!isset($_SESSION['usuario']) || $_SESSION['perfil'] !== 'admin') {
           </script>";
     exit();
 }
-
+require_once 'db/registrar_log.php';
 require_once 'db/conexao.php';
 
 // Salvar Novo Comunicado (mantendo os anteriores ativos!)
@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['cadastrar_aviso'])) {
     // Insere o novo comunicado com a data/hora atual do servidor MySQL (NOW())
     $stmt = $pdo->prepare("INSERT INTO db_comunicados (titulo, mensagem, ativo, data_criacao) VALUES (:titulo, :mensagem, 1, NOW())");
     $stmt->execute([':titulo' => $titulo, ':mensagem' => $mensagem]);
-
+    registrarLog($pdo, 'Comunicado', 'adicionou', "publicou o comunicado: {$titulo}");
     header("Location: comunicados.php?status=sucesso");
     exit();
 }
@@ -30,6 +30,7 @@ if (isset($_GET['desativar'])) {
     $id = (int)$_GET['desativar'];
     $stmt = $pdo->prepare("UPDATE db_comunicados SET ativo = 0 WHERE id = :id");
     $stmt->execute([':id' => $id]);
+    registrarLog($pdo, 'Comunicado', 'desativou', "desativou o comunicado ID: {$id}");
     header("Location: comunicados.php");
     exit();
 }
@@ -49,6 +50,7 @@ $avisosAtivos = $stmt->fetchAll();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gerenciar Informações e Avisos - IECPN</title>
+    <link rel="stylesheet" href="css/widget-clima.css">
     <link rel="stylesheet" href="css/cadastro.css">
     <link rel="stylesheet" href="css/gerenciar_usuarios.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
