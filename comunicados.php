@@ -132,5 +132,7 @@ $avisosAtivos = $stmt->fetchAll();
             <?php endif; ?>
         </div>
     </main>
+
+    <script src="js/clima.js"></script>
 </body>
 </html>
