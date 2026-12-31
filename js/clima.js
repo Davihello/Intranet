@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const elRelogio = document.getElementById("wt-data-hora");
         if (elRelogio) {
-            elRelogio.textContent = `📅 ${dataFormatada} • 🕒 ${horaFormatada}`;
+            elRelogio.innerHTML = `<span class="wt-data">📅 ${dataFormatada}</span> <span class="wt-relogio-destaque">${horaFormatada}</span>`;
         }
     }
 
