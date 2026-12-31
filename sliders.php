@@ -122,5 +122,6 @@ if (isset($_FILES['arquivo']) && $_FILES['arquivo']['error'] === 0) {
     </div>
 </div>
 
+    <script src="js/clima.js"></script>
 </body>
 </html>
